@@ -609,14 +609,14 @@ private fun InstallTile(
                                 .size(22.dp)
                                 .clip(CircleShape)
                                 .background(BrandRed)
-                                .border(2.dp, Color(0xFF14060A), CircleShape),
+                                .border(2.dp, Color(0xFF070E14), CircleShape),
                         ) {
                             Icon(Icons.Filled.Check, contentDescription = Lang.t("Ready"), tint = Color.White, modifier = Modifier.size(13.dp))
                         }
                         TaskState.SKIPPED -> Icon(
                             Icons.Filled.Info,
                             contentDescription = Lang.t("Skipped"),
-                            tint = Color(0xFFFFB4A9),
+                            tint = Color(0xFFADDAFF),
                             modifier = Modifier.size(20.dp),
                         )
                         else -> Spacer(Modifier.size(1.dp))
@@ -627,7 +627,7 @@ private fun InstallTile(
         Spacer(Modifier.height(6.dp))
         Text(
             text = Lang.t(task.title),
-            color = if (state == TaskState.SKIPPED) Color(0xFFFFB4A9) else Color.White.copy(alpha = 0.55f + 0.45f * lit),
+            color = if (state == TaskState.SKIPPED) Color(0xFFADDAFF) else Color.White.copy(alpha = 0.55f + 0.45f * lit),
             fontSize = 11.5.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,
@@ -648,7 +648,7 @@ private fun StepChip(task: SetupTask, modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .clip(shape)
-            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.66f), Color(0xFF2E0E17), light))
+            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.66f), Color(0xFF10202E), light))
             .border(1.dp, androidx.compose.ui.graphics.lerp(BrandOutline, BrandRed.copy(alpha = 0.8f), light), shape)
             .padding(horizontal = 10.dp, vertical = 9.dp),
     ) {
@@ -737,7 +737,7 @@ private fun StateMark(state: TaskState) {
                 TaskState.SKIPPED -> Icon(
                     Icons.Filled.Info,
                     contentDescription = Lang.t("Skipped"),
-                    tint = Color(0xFFFFB4A9),
+                    tint = Color(0xFFADDAFF),
                     modifier = Modifier.size(22.dp),
                 )
             }

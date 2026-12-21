@@ -76,28 +76,28 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** Signature red of the Spowotify brand, used for primary buttons and the glow. */
-internal val BrandRed = Color(0xFFE22134)
+internal val BrandRed = Color(0xFF2B8FE2)
 
 /** Brighter red used at the hot centre of the glow. */
-internal val BrandRedHot = Color(0xFFFF3B4E)
+internal val BrandRedHot = Color(0xFF45ABFF)
 
 /** Deep crimson the glow fades through before reaching the page background. */
-internal val BrandCrimson = Color(0xFF7A1428)
+internal val BrandCrimson = Color(0xFF194E7A)
 
 /** Near-black page background of the welcome screens. */
-internal val BrandNight = Color(0xFF0B0507)
+internal val BrandNight = Color(0xFF05080B)
 
 /** Raised surface colour of cards on the welcome screens. */
-internal val BrandSurface = Color(0xFF1A0B10)
+internal val BrandSurface = Color(0xFF0C141A)
 
 /** Outline colour of unselected cards on the welcome screens. */
-internal val BrandOutline = Color(0xFF3A1D25)
+internal val BrandOutline = Color(0xFF1E2E3A)
 
 /** Secondary text colour on the welcome screens. */
-internal val BrandMuted = Color(0xFFD9BCC3)
+internal val BrandMuted = Color(0xFFBDCDD9)
 
 /** Tertiary text colour, for small print on the welcome screens. */
-internal val BrandFaint = Color(0xFF9E7680)
+internal val BrandFaint = Color(0xFF788D9E)
 
 /**
  * The animated background of the welcome screens: a near-black page lit by slowly drifting red
@@ -144,7 +144,7 @@ internal fun SignatureBackdrop(
         drawRect(
             Brush.verticalGradient(
                 0f to BrandCrimson.copy(alpha = 0.85f * g),
-                0.34f to Color(0xFF2A0C14).copy(alpha = 0.7f * g),
+                0.34f to Color(0xFF0D1D2A).copy(alpha = 0.7f * g),
                 0.7f to BrandNight,
             ),
         )

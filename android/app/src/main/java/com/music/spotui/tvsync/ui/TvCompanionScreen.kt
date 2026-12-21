@@ -138,11 +138,11 @@ import kotlin.math.sin
 // Fixed brand colours. They are written as literals so the colour theme does not remap them:
 // the red matches the Spowotify TV badge in the profile sidebar and the mirror-ball logo, and the
 // other colours match the badges used on the Settings pages.
-private val TvRed = Color(0xFFE5484D)
-private val TvRedDeep = Color(0xFFB4232B)
+private val TvRed = Color(0xFF50A2E5)
+private val TvRedDeep = Color(0xFF2A76B4)
 private val Violet = Color(0xFF7C5CFF)
 private val Blue = Color(0xFF3D8BFF)
-private val Pink = Color(0xFFE2457A)
+private val Pink = Color(0xFF4D9FE2)
 private val Green = Color(0xFF22A861)
 private val Amber = Color(0xFFE0A100)
 

@@ -814,7 +814,7 @@ public final class SettingsHome {
         SettingsKit.row(content, null, "Discord", "Join the community", () -> context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GithubNudge.DISCORD_URL))));
         SettingsKit.group(content);
         SettingsKit.row(content, null, "Share log", "", () -> com.music.spotui.diag.DiagnosticLog.share(context));
-        SettingsKit.footer(content, "Made by O.B.L.");
+        SettingsKit.footer(content, "Made by Otakoo.");
     }
 
     /**

@@ -22,13 +22,13 @@ import android.graphics.Color;
  */
 public final class HomeGlow {
     public static final String PREFS = "spowotify_home_glow", KEY = "color";
-    public static final int DEFAULT = 0xff7a1428;
+    public static final int DEFAULT = 0xff194e7a;
     /** A Home without a glow: the plain page background from top to bottom. */
     public static final int DARK = 0xff182225;
     private static final int[] COLORS = {
-        DEFAULT, 0xff9a1f3c, 0xff8c2f5e, 0xff7d1f86, 0xff714292, 0xff3b3f9a,
+        DEFAULT, 0xff25659a, 0xff34648c, 0xff7d1f86, 0xff714292, 0xff3b3f9a,
         0xff185d89, 0xff2a6db0, 0xff0f6f7f, 0xff176b63, 0xff3f7a2a, 0xff876027,
-        0xff8a4a22, 0xff9a3a1f, 0xff555c70, 0xff3a3a3a, DARK,
+        0xff8a4a22, 0xff25659a, 0xff555c70, 0xff3a3a3a, DARK,
     };
 
     private HomeGlow() { }
@@ -57,7 +57,7 @@ public final class HomeGlow {
     /** The colours that go with {@link #stops()} for glow [value] over [background]. */
     public static int[] stopColors(int value, int background) {
         if (value == DARK) return new int[] {background, background, background, background};
-        int middle = value == DEFAULT ? 0xff4a1a27 : blend(value, background, 0.48f);
+        int middle = value == DEFAULT ? 0xff1c354a : blend(value, background, 0.48f);
         return new int[] {value, middle, background, background};
     }
 

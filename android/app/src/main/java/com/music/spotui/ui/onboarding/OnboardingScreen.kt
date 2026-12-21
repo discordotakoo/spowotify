@@ -305,7 +305,7 @@ private fun WelcomeBody(compact: Boolean, onStart: () -> Unit) {
         )
         Spacer(Modifier.height(if (compact) 16.dp else 26.dp))
         Text(
-            text = Lang.t("Presented by O.B.L"),
+            text = Lang.t("Presented by Otakoo"),
             color = BrandFaint,
             fontSize = 12.sp,
             modifier = Modifier.riseIn(1_650),
@@ -451,7 +451,7 @@ private fun LanguageRow(
             .fillMaxWidth()
             .pressScale(interaction, 0.98f)
             .clip(shape)
-            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.72f), Color(0xFF3A0E19), light))
+            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.72f), Color(0xFF10273A), light))
             .border(1.dp, androidx.compose.ui.graphics.lerp(BrandOutline, BrandRedHot, light), shape)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 18.dp, vertical = 14.dp),
@@ -591,7 +591,7 @@ private fun ModeCard(
             .fillMaxWidth()
             .pressScale(interaction, 0.97f)
             .clip(shape)
-            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.78f), Color(0xFF34101A), light))
+            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.78f), Color(0xFF122534), light))
             // The glow stays inside the card. Drawn outside it, the scrolling list clipped it to a
             // visible rectangle on wide screens.
             .drawBehind {
@@ -643,7 +643,7 @@ private fun CountPlaysRow(checked: Boolean, onCheckedChange: (Boolean) -> Unit) 
             .fillMaxWidth()
             .padding(start = 18.dp)
             .clip(shape)
-            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.6f), Color(0xFF26101A), light))
+            .background(androidx.compose.ui.graphics.lerp(BrandSurface.copy(alpha = 0.6f), Color(0xFF111D26), light))
             .border(1.dp, androidx.compose.ui.graphics.lerp(BrandOutline, Color(0xFF1ED760).copy(alpha = 0.45f), light), shape)
             .clickable { onCheckedChange(!checked) }
             .padding(horizontal = 16.dp, vertical = 14.dp),

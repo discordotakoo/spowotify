@@ -126,15 +126,15 @@ import timber.log.Timber
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Accent colour (#E22134) used for the login buttons, progress indicator and error state. */
-private const val LOGIN_ACCENT = 0xFFE22134L
+private const val LOGIN_ACCENT = 0xFF2B8FE2L
 
 /** Solid background behind the login WebView, the status bar and the welcome overlay. */
-private const val LOGIN_BACKGROUND = 0xFF0B0507L
+private const val LOGIN_BACKGROUND = 0xFF05080BL
 
 
 
 /** Secondary text colour on the login and welcome screens. */
-private const val LOGIN_SUBTLE_TEXT = 0xFFDCC0C5
+private const val LOGIN_SUBTLE_TEXT = 0xFFC1D0DC
 
 
 /** Opaque black in ARGB form (the framework MEASURED_STATE_MASK value). */

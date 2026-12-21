@@ -40,10 +40,10 @@ object TvColors {
     fun onAccent(): Color = if (AppPalette.luminance() > 0.45f) Color(0xFF0C0F11) else Color.White
 
     /** Spowotify brand red, taken from the application icon. */
-    val brandRed = Color(0xFFE3141F)
+    val brandRed = Color(0xFF1E8BE3)
 
     /** Deep brand red used for the far end of brand gradients. */
-    val brandRedDeep = Color(0xFF5A0610)
+    val brandRedDeep = Color(0xFF0A365A)
 
     /** Focus ring colour. White reads on every palette and on photos. */
     val focusRing = Color.White
@@ -58,7 +58,7 @@ object TvColors {
     fun tileFillFocused(): Color = androidx.compose.ui.graphics.lerp(ZiroSurfaceRaised, Color(0xFF5A5A5A), 0.6f)
 
     /** Colour of the ring around the profile picture while the paired phone cannot be reached. */
-    val phoneOffline = Color(0xFFE5484D)
+    val phoneOffline = Color(0xFF50A2E5)
 }
 
 /** Spacing and sizing constants shared by the TV screens (in dp on a 960x540 dp canvas). */

@@ -181,7 +181,7 @@ internal object Appearance {
 
     /** The colours shown before "See all", in order: the default first, then OG Spotify. */
     val FEATURED_COLOURS = listOf(
-        ThemeStore.DEFAULT_NAME, ThemeStore.OG_SPOTIFY, "Forest Glass", "Warm Vinyl", "Deep Ocean",
+        ThemeStore.DEFAULT_NAME, ThemeStore.OG_SPOTIFY, "Forest Glass", "Warm Vinyl", "Midnight Iris",
         "Rose Noir", "Neon Arcade", "Ember", "Aurora", "Teal",
     )
 

@@ -35,9 +35,9 @@ public final class ThemeStore {
     };
     /** Name of the black and green palette, which the Customize editor offers first. */
     public static final String OG_SPOTIFY = "OG Spotify";
-    /** The palette a new install starts with: Midnight Iris. */
-    public static final String DEFAULT_NAME = "Midnight Iris";
-    public static final String DEFAULT_PALETTE = "10101C 191928 25253B 303048 F2EEFF B2ACCC BBA5FF 49435F F397CB C7C0DD";
+    /** The palette a new install starts with: Deep Ocean. */
+    public static final String DEFAULT_NAME = "Deep Ocean";
+    public static final String DEFAULT_PALETTE = "0A1424 102038 182C4A 213858 E4F0FF 8FA8C8 6CB8FF 2C4466 FF7A90 B0C4DE";
     /** The name the teal palette was saved under before it was renamed. */
     private static final String OLD_TEAL_NAME = "Default";
     public static final int[] DEFAULT = {0xff182225,0xff202b2f,0xff2b363a,0xff344044,0xffc8ecfa,0xff829aa5,0xffbeebff,0xff405158,0xffff5364,0xffa6bcc6};

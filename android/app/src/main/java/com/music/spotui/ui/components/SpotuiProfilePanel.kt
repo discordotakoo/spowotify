@@ -236,7 +236,7 @@ fun SpotuiProfileHub(
             TileDivider()
             PanelRow("About", "about", TileColors.About, onAbout, value = version)
         }
-        SettingsFooter("Spowotify · Made by O.B.L.")
+        SettingsFooter("Spowotify · Made by Otakoo.")
     }
     }
     }
