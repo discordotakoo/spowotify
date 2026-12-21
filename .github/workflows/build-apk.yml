@@ -39,7 +39,7 @@ jobs:
           { echo '### Build errors'; echo '```'; grep -E '^e: |What went wrong|Could not|Unresolved' build.log | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APKs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: spowotify-mobile-apk
           path: android/app/build/outputs/apk/mobile/release/*.apk
