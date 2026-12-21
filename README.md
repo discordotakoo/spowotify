@@ -143,7 +143,7 @@ and share the background caching, so no single one receives every request.
 The extension store's **Top charts** order extensions by how many Spowotify installations listed
 them as installed in the last 30 days. To be counted, the app sends the ids of its installed
 extensions, a random installation id made on the device and the app version to
-`obeliskbots.us/spowotify/api/extensions/inventory`, at most once a day or a minute after the list
+`/spowotify/api/extensions/inventory`, at most once a day or a minute after the list
 changes. No account, song or device details are sent. **Count my extensions in Top charts** in the
 store's settings turns the report off; the charts are still shown.
 
