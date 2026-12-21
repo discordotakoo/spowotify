@@ -53,7 +53,6 @@ License.
 
 Signed release builds are published on [GitHub Releases](https://github.com/discordotakoo/spowotify/releases), with SHA-256 hashes and the
 signing certificate fingerprint. Each release is tagged at the commit it was built from.
-The app checks obeliskbots.us for updates and offers new versions from Home.
 
 | Build | Devices |
 | --- | --- |
