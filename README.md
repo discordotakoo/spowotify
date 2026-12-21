@@ -52,8 +52,7 @@ License.
 
 ## Download
 
-Signed release builds are published at **[obeliskbots.us/spowotify](https://obeliskbots.us/spowotify)**
-and on [GitHub Releases](https://github.com/obeliskbots/spowotify/releases), with SHA-256 hashes and the
+Signed release builds are published on [GitHub Releases](https://github.com/discordotakoo/spowotify/releases), with SHA-256 hashes and the
 signing certificate fingerprint. Each release is tagged at the commit it was built from.
 The app checks obeliskbots.us for updates and offers new versions from Home.
 
