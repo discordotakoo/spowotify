@@ -44,7 +44,6 @@ License.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/assets/screenshots/playlist.png" width="19%" alt="A public playlist">
   <img src="docs/assets/screenshots/now-playing.png" width="19%" alt="Now Playing with a looping video backdrop">
   <img src="docs/assets/screenshots/lyrics.png" width="19%" alt="Word-synced lyrics">
   <img src="docs/assets/screenshots/search.png" width="19%" alt="Search and Browse all">
