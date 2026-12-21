@@ -98,7 +98,7 @@ public final class SettingsIndex {
         b.page("Language", LANGUAGE, "translate translation locale region english idioma sprache langue lingua taal język dil язык мова "
                 + "español deutsch français português italiano nederlands polski svenska türkçe русский українська العربية हिन्दी "
                 + "indonesia filipino tiếng việt ไทย 日本語 한국어 中文");
-        b.page(about, ABOUT, "version info information website github open source licence license");
+        b.page(about, ABOUT, "version info information github open source licence license");
         b.page("Extensions", EXTENSIONS, "plugins add-ons addons sources install store");
         b.page("Spowotify TV", TV, "television cast casting android tv pair big screen");
 
@@ -303,9 +303,7 @@ public final class SettingsIndex {
         b.row("Log out", ACCOUNT, "sign out logout", account);
 
         // About.
-        b.row("Website", ABOUT, "obeliskbots", about);
         b.row("GitHub", ABOUT, "source code open source", about);
-        b.row("Discord", ABOUT, "community server chat support", about);
         b.row("Share log", ABOUT, "debug logs diagnostics bug report troubleshooting", about);
         return b.out;
     }

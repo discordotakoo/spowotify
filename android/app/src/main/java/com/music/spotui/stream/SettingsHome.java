@@ -809,9 +809,7 @@ public final class SettingsHome {
         page("About");
         String version = versionName();
         if (!version.isEmpty()) SettingsKit.row(content, null, "Version", version, false, () -> { });
-        SettingsKit.row(content, null, "Website", "obeliskbots.us", () -> context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://obeliskbots.us/"))));
-        SettingsKit.row(content, null, "GitHub", "obeliskbots", () -> context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/obeliskbots"))));
-        SettingsKit.row(content, null, "Discord", "Join the community", () -> context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(GithubNudge.DISCORD_URL))));
+        SettingsKit.row(content, null, "GitHub", "discordotakoo", () -> context.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/discordotakoo/spowotify"))));
         SettingsKit.group(content);
         SettingsKit.row(content, null, "Share log", "", () -> com.music.spotui.diag.DiagnosticLog.share(context));
         SettingsKit.footer(content, "Made by Otakoo.");
