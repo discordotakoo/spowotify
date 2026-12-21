@@ -9,7 +9,6 @@
 A modern Jetpack Compose interface, a gapless playback engine, a studio-grade audio pipeline,
 word-synced lyrics and a sandboxed extension host, all in one open-source app.
 
-[![Download](https://img.shields.io/badge/Download-obeliskbots.us-e5484d?style=for-the-badge&logo=android&logoColor=white)](https://obeliskbots.us/spowotify)
 
 ![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Android 10+](https://img.shields.io/badge/Android-10%2B-3ddc84?logo=android&logoColor=white)
