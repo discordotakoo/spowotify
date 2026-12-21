@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-Security fixes are made for the newest release published at
-[obeliskbots.us/spowotify](https://obeliskbots.us/spowotify). Older releases are not updated; the app
+Security fixes are made for the newest release published. Older releases are not updated; the app
 offers the newest version from Home.
 
 ## Reporting a vulnerability
