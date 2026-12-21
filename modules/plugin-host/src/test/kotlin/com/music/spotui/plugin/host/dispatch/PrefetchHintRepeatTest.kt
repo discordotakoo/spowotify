@@ -99,7 +99,7 @@ class PrefetchHintRepeatTest {
             assertEquals("a hint holding only a refused track is not delivered", 3, fixture.receivedPrefetchHints.size)
             hintNext(refused, fresh)
             assertEquals(4, fixture.receivedPrefetchHints.size)
-            assertEquals(listOf("fresh"), fixture.receivedPrefetchHints.last().tracks.map { it.spowotifyTrackId })
+            assertEquals(listOf("fresh"), fixture.receivedPrefetchHints.last().tracks.map { it.spotishitTrackId })
         }
     }
 
@@ -144,7 +144,7 @@ class PrefetchHintRepeatTest {
     private fun track(n: Int) = TrackDescriptor("t$n", spotifyTrackId = "${n}ccccccccccccccccccccc")
 
     private fun ExampleTonePluginFixtureBinder.last() =
-        receivedPrefetchHints.last().let { it.sourceContext to it.tracks.map { t -> t.spowotifyTrackId } }
+        receivedPrefetchHints.last().let { it.sourceContext to it.tracks.map { t -> t.spotishitTrackId } }
 
     /**
      * Review F3: a song first offered in a visible batch is delivered again as the next row,

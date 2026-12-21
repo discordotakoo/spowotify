@@ -1033,7 +1033,7 @@ class OrpheonProvider(
     }
 
     private fun streamCacheKey(track: TrackDescriptor): String {
-        val trackId = track.spotifyTrackId?.takeIf { it.isNotBlank() } ?: track.spowotifyTrackId
+        val trackId = track.spotifyTrackId?.takeIf { it.isNotBlank() } ?: track.spotishitTrackId
         val quality = OrpheonTracks.quality(track.preferredQuality)
         return "${pkg.manifest.id}|$trackId|$quality"
     }

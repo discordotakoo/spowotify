@@ -280,7 +280,7 @@ class ProviderChainTest {
                 val direct = directProvider(streamClaim = PluginHostResult.Success(PlaybackClaim(ProviderDefaults.DIRECT_ID)))
         val tracking = object : BuiltInProvider by direct {
             override suspend fun claimPlayback(track: TrackDescriptor): PluginHostResult<PlaybackClaim>? {
-                claimed += track.spowotifyTrackId
+                claimed += track.spotishitTrackId
                 return direct.claimPlayback(track)
             }
         }

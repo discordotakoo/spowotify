@@ -61,7 +61,7 @@ class DangerousWebPlaybackCoordinator(
     }
 
     override fun reportWebPlaybackState(snapshot: PlaybackSnapshot) = delegate.reportWebPlaybackState(snapshot)
-    override fun reportWebPlaybackUnavailable(spowotifyTrackId: String, reason: String) =
-        delegate.reportWebPlaybackUnavailable(spowotifyTrackId, reason)
-    override fun lookupTrackIdForUri(spowotifyTrackId: String) = delegate.lookupTrackIdForUri(spowotifyTrackId)
+    override fun reportWebPlaybackUnavailable(spotishitTrackId: String, reason: String) =
+        delegate.reportWebPlaybackUnavailable(spotishitTrackId, reason)
+    override fun lookupTrackIdForUri(spotishitTrackId: String) = delegate.lookupTrackIdForUri(spotishitTrackId)
 }

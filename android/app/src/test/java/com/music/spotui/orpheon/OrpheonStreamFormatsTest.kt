@@ -195,7 +195,7 @@ class OrpheonStreamFormatsTest {
     }
 
     private fun track(quality: String, id: String, durationMs: Long = 200_000L) = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:$id",
+        spotishitTrackId = "spotify:track:$id",
         spotifyTrackId = id,
         isrc = "TEST00000002",
         title = "Song $id",

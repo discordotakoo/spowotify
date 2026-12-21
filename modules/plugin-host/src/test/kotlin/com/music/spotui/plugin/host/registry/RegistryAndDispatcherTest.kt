@@ -133,7 +133,7 @@ class RegistryAndDispatcherTest {
             assertEquals("https://example.invalid/cached", dispatcher.resolvePlayback(track).getOrNull()?.streamResult?.streamUrl)
             val cached = dispatcher.resolvePlayback(track, enrichIdentity = false, cachedStream = { providerId, request ->
                 assertEquals(plugin.pluginId, providerId)
-                assertEquals(track.spowotifyTrackId, request.spowotifyTrackId)
+                assertEquals(track.spotishitTrackId, request.spotishitTrackId)
                 StreamResult(streamUrl = "https://example.invalid/local-replay")
             })
             assertEquals("https://example.invalid/local-replay", cached.getOrNull()?.streamResult?.streamUrl)
@@ -242,7 +242,7 @@ class RegistryAndDispatcherTest {
                 isCurrent = { current },
                 claimBuiltIn = { provider, request ->
                     assertEquals("direct", provider.providerId)
-                    assertEquals("new-selection", request.spowotifyTrackId)
+                    assertEquals("new-selection", request.spotishitTrackId)
                     current = false
                     PluginHostResult.Success(com.music.spotui.plugin.host.registry.PlaybackClaim(provider.providerId))
                 },

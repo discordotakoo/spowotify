@@ -209,7 +209,7 @@ class OrpheonLiveHarnessTest {
     }
 
     private fun descriptor(song: Song, quality: String) = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:${song.id}",
+        spotishitTrackId = "spotify:track:${song.id}",
         spotifyTrackId = song.id,
         isrc = song.isrc,
         title = song.title,

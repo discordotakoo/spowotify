@@ -92,11 +92,11 @@ internal class SpowotifyDangerousHostImpl(application: Application) : SpotishitD
                     .put("reportableToExternalSync", snapshot.reportableToExternalSync),
             )
         }
-        override fun reportWebPlaybackUnavailable(spowotifyTrackId: String, reason: String) {
-            ProviderBridge.current().capture(JSONObject().put("type", "web-playback-unavailable").put("trackId", spowotifyTrackId).put("reason", reason))
+        override fun reportWebPlaybackUnavailable(spotishitTrackId: String, reason: String) {
+            ProviderBridge.current().capture(JSONObject().put("type", "web-playback-unavailable").put("trackId", spotishitTrackId).put("reason", reason))
         }
-        override fun lookupTrackIdForUri(spowotifyTrackId: String): String? =
-            spowotifyTrackId.split(':').lastOrNull()?.takeIf { it.matches(Regex("[A-Za-z0-9]{22}")) }
+        override fun lookupTrackIdForUri(spotishitTrackId: String): String? =
+            spotishitTrackId.split(':').lastOrNull()?.takeIf { it.matches(Regex("[A-Za-z0-9]{22}")) }
     }
 
     override fun getHostUiEnvironment(): HostUiEnvironment = object : HostUiEnvironment {

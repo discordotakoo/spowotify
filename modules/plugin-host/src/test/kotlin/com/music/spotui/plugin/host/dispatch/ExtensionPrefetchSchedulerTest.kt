@@ -45,7 +45,7 @@ class ExtensionPrefetchSchedulerTest {
     }
 
     private fun track(id: String, quality: String = PluginContract.Quality.HIGH) = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:$id",
+        spotishitTrackId = "spotify:track:$id",
         title = "Track $id",
         preferredQuality = quality,
     )
@@ -78,7 +78,7 @@ class ExtensionPrefetchSchedulerTest {
             listOf(ProviderDefaults.NOTEBURNER_ID, ProviderDefaults.YOUTUBE_ID),
             plan!!.providers.map { it.id },
         )
-        assertEquals(listOf("spotify:track:1", "spotify:track:2", "spotify:track:3"), plan.tracks.map { it.spowotifyTrackId })
+        assertEquals(listOf("spotify:track:1", "spotify:track:2", "spotify:track:3"), plan.tracks.map { it.spotishitTrackId })
     }
 
     @Test
@@ -145,7 +145,7 @@ class ExtensionPrefetchSchedulerTest {
         now += 5_000L
         val urgent = scheduler.plan(listOf(track("t1")), ordered, urgent = true)
         assertNotNull(urgent)
-        assertEquals(listOf("spotify:track:t1"), urgent!!.tracks.map { it.spowotifyTrackId })
+        assertEquals(listOf("spotify:track:t1"), urgent!!.tracks.map { it.spotishitTrackId })
 
         // After sliding window expires, new non-urgent tracks dispatch again.
         now += 61_000L
@@ -159,13 +159,13 @@ class ExtensionPrefetchSchedulerTest {
         val ordered = listOf(extCandidate(ProviderDefaults.NOTEBURNER_ID))
 
         val playlistTrack = TrackDescriptor(
-            spowotifyTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
+            spotishitTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
             spotifyTrackId = "4WMdoLdaXyKO8cPjt5T0D1",
             title = "hymn for the weekend - sped up + reverb",
             preferredQuality = PluginContract.Quality.HIGH,
         )
         val likedTrack = TrackDescriptor(
-            spowotifyTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1|hymn for the weekend - sped up + reverb pearl",
+            spotishitTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1|hymn for the weekend - sped up + reverb pearl",
             spotifyTrackId = "4WMdoLdaXyKO8cPjt5T0D1",
             title = "hymn for the weekend - sped up + reverb",
             preferredQuality = PluginContract.Quality.HIGH,

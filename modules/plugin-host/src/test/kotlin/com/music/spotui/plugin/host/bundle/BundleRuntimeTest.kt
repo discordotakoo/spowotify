@@ -402,7 +402,7 @@ class BundleRuntimeTest {
                     override fun prefetchHints(hint: PrefetchHint?) {}
                     override fun prefetchWithConditions(hint: PrefetchHint?, conditions: Bundle?) {}
                     override fun cancelPrefetch(epoch: Long) {}
-                    override fun notifyNowPlayingSelected(spowotifyTrackId: String?, active: Boolean) {}
+                    override fun notifyNowPlayingSelected(spotishitTrackId: String?, active: Boolean) {}
                 }
                 val root = object : ISpotishitPlugin.Stub() {
                     override fun getPluginInfo(hostApiVersion: Int) = PluginInfo(
@@ -476,7 +476,7 @@ class BundleRuntimeTest {
 
         val result = dispatcher.resolvePlayback(
             TrackDescriptor(
-                spowotifyTrackId = "spotify:track:test123",
+                spotishitTrackId = "spotify:track:test123",
                 title = "Test Song",
                 artists = listOf("Artist"),
             ),

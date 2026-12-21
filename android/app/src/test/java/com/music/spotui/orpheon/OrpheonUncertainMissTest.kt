@@ -152,7 +152,7 @@ class OrpheonUncertainMissTest {
     }
 
     private fun track(id: String) = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:$id",
+        spotishitTrackId = "spotify:track:$id",
         spotifyTrackId = id,
         isrc = "TEST00000002",
         title = "Song $id",

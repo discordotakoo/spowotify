@@ -279,7 +279,7 @@ object PluginRoutes {
      * which is also the query the player uses, so a built-in provider can find the request.
      */
     fun descriptor(song: SongsModel, tier: String, pinned: Boolean): TrackDescriptor = TrackDescriptor(
-        spowotifyTrackId = song.url,
+        spotishitTrackId = song.url,
         spotifyTrackId = song.spotifyTrackId.takeIf { it.isNotBlank() },
         isrc = song.spotifyTrackId.takeIf { it.isNotBlank() }?.let(LyricsProviders::cachedIsrc),
         title = song.title,

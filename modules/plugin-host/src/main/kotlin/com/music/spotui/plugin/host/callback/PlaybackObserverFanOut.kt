@@ -223,7 +223,7 @@ class PlaybackObserverFanOut(
         return previous.state != current.state ||
             previous.pauseReason != current.pauseReason ||
             previous.contextUri != current.contextUri ||
-            previous.track?.spowotifyTrackId != current.track?.spowotifyTrackId ||
+            previous.track?.spotishitTrackId != current.track?.spotishitTrackId ||
             previous.activeProviderId != current.activeProviderId ||
             previous.shuffleEnabled != current.shuffleEnabled ||
             previous.repeatMode != current.repeatMode ||

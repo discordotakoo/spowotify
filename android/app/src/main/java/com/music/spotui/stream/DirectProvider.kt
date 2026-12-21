@@ -102,7 +102,7 @@ internal class DirectProvider : BuiltInProvider {
      * over these decoded copies. Returns null when Direct has nothing to save for the song.
      */
     override suspend fun downloadClaimed(track: TrackDescriptor): PluginHostResult<Boolean>? {
-        val job = PluginRoutes.downloadJob(track.spowotifyTrackId) ?: return null
+        val job = PluginRoutes.downloadJob(track.spotishitTrackId) ?: return null
         if (withContext(Dispatchers.IO) { DownloadReuse.saveNow(job.context, job.song) }) {
             return PluginHostResult.Success(true)
         }

@@ -276,7 +276,7 @@ internal class ExampleTonePluginFixtureBinder(
             matchResultOverride?.let { return it(track) }
             return MatchResult(
                 matched = true,
-                providerTrackId = "sine:${track.spowotifyTrackId}:440",
+                providerTrackId = "sine:${track.spotishitTrackId}:440",
                 matchedTitle = track.title.ifBlank { "Sine Tone (440 Hz)" },
                 matchedArtists = track.artists.ifEmpty { listOf("Example Tone Plugin") },
                 matchedDurationMs = 100L,
@@ -328,7 +328,7 @@ internal class ExampleTonePluginFixtureBinder(
             cancelledEpochs += epoch
         }
 
-        override fun notifyNowPlayingSelected(spowotifyTrackId: String?, active: Boolean) {}
+        override fun notifyNowPlayingSelected(spotishitTrackId: String?, active: Boolean) {}
     }
 
     override fun getDownloadProvider(): IDownloadProvider? = downloadProviderOverride

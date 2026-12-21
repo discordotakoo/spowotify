@@ -79,7 +79,7 @@ class ExtensionPrefetchScheduler(
         val now = clockMs()
         val uniqueTracks = tracks
             .asSequence()
-            .filter { it.spowotifyTrackId.isNotBlank() }
+            .filter { it.spotishitTrackId.isNotBlank() }
             .distinctBy { canonicalTrackId(it) }
             .take(maxTracksPerOffer.coerceAtLeast(1))
             .toList()
@@ -145,7 +145,7 @@ class ExtensionPrefetchScheduler(
     private fun canonicalTrackId(track: TrackDescriptor): String {
         val spotifyId = track.spotifyTrackId?.trim().orEmpty()
         if (spotifyId.isNotEmpty()) return "spotify:track:$spotifyId"
-        return track.spowotifyTrackId.substringBefore('|')
+        return track.spotishitTrackId.substringBefore('|')
     }
 
     companion object {

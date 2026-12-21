@@ -353,7 +353,7 @@ class PluginDispatcher(
         }
         runCatching {
             val label = buildString {
-                append('"').append(track.title.ifBlank { track.spowotifyTrackId }).append('"')
+                append('"').append(track.title.ifBlank { track.spotishitTrackId }).append('"')
                 if (track.artists.isNotEmpty()) append(" by ").append(track.artists.joinToString(", "))
                 append(if (interactiveTap) " (tap" else " (background")
                 if (pinnedProviderId != null) append(", pinned to ").append(pinnedProviderId)
@@ -950,7 +950,7 @@ class PluginDispatcher(
                     failedClaimBuiltIns += loser.id
                 }
                 recordFailure(loser, failure.error)
-                handleProviderFailureSideEffects(loser, failure.error, passTrack.spowotifyTrackId)
+                handleProviderFailureSideEffects(loser, failure.error, passTrack.spotishitTrackId)
             }
             val winner = race.winner
             attempted.add(winner.id to tier)
@@ -974,7 +974,7 @@ class PluginDispatcher(
                 is PluginHostResult.Failure -> {
                     if (winner is ProviderCandidate.BuiltIn) failedClaimBuiltIns += winner.id
                     recordFailure(winner, res.error)
-                    handleProviderFailureSideEffects(winner, res.error, passTrack.spowotifyTrackId)
+                    handleProviderFailureSideEffects(winner, res.error, passTrack.spotishitTrackId)
                 }
             }
             return PassStep.Next
@@ -994,7 +994,7 @@ class PluginDispatcher(
                     is PluginHostResult.Failure -> {
                         failedClaimBuiltIns += builtIn.id
                         recordFailure(builtIn, claim.error)
-                        handleProviderFailureSideEffects(builtIn, claim.error, passTrack.spowotifyTrackId)
+                        handleProviderFailureSideEffects(builtIn, claim.error, passTrack.spotishitTrackId)
                     }
                 }
             }
@@ -1031,7 +1031,7 @@ class PluginDispatcher(
                 if (fastRes is PluginHostResult.Failure) {
                     if (cachedFirst is ProviderCandidate.BuiltIn) failedClaimBuiltIns += cachedFirst.id
                     recordFailure(cachedFirst, fastRes.error)
-                    handleProviderFailureSideEffects(cachedFirst, fastRes.error, passTrack.spowotifyTrackId)
+                    handleProviderFailureSideEffects(cachedFirst, fastRes.error, passTrack.spotishitTrackId)
                 }
             }
             val remainingRun = externalRun.filter { (it.id to tier) !in attempted }
@@ -1117,7 +1117,7 @@ class PluginDispatcher(
                             is PluginHostResult.Failure -> {
                                 if (ext is ProviderCandidate.BuiltIn) failedClaimBuiltIns += ext.id
                                 recordFailure(ext, res.error)
-                                handleProviderFailureSideEffects(ext, res.error, passTrack.spowotifyTrackId)
+                                handleProviderFailureSideEffects(ext, res.error, passTrack.spotishitTrackId)
                                 // If nothing else is running yet, start the next extension immediately.
                                 if (inFlight.isEmpty()) {
                                     launchNextExternal()
@@ -1184,7 +1184,7 @@ class PluginDispatcher(
                         failedClaimBuiltIns += candidate.id
                     }
                     recordFailure(candidate, outcome.error)
-                    handleProviderFailureSideEffects(candidate, outcome.error, passTrack.spowotifyTrackId)
+                    handleProviderFailureSideEffects(candidate, outcome.error, passTrack.spotishitTrackId)
                     if (isPinned && pinnedProviderId != null) {
                         val userMsg = pinnedFailureMessage(candidate.displayName, outcome.error)
                         return PassStep.Done(
@@ -1274,8 +1274,8 @@ class PluginDispatcher(
         if (plan == null && builtInPrefetchTargets.isEmpty()) return null
 
         val epoch = prefetchEpoch.incrementAndGet()
-        val builtInRawTracks = tracks.filter { it.spowotifyTrackId.isNotBlank() }
-            .distinctBy { it.spowotifyTrackId }
+        val builtInRawTracks = tracks.filter { it.spotishitTrackId.isNotBlank() }
+            .distinctBy { it.spotishitTrackId }
             .take(10)
         val builtInEnrichedTracks = if (builtInPrefetchTargets.isNotEmpty()) {
             builtInRawTracks.map {
@@ -1559,7 +1559,7 @@ class PluginDispatcher(
                     stagingFile.delete()
                     attempts += ProviderAttemptError(candidate.id, result.error)
                     logDownloadStep(candidate.id, enrichedTrack, "failed: ${result.error}")
-                    handleProviderFailureSideEffects(candidate, result.error, enrichedTrack.spowotifyTrackId)
+                    handleProviderFailureSideEffects(candidate, result.error, enrichedTrack.spotishitTrackId)
                     if (result.error is PluginHostError.Cancelled) {
                         discard(best)
                         return result
@@ -2344,8 +2344,8 @@ class PluginDispatcher(
     private fun canonicalTrackKey(track: TrackDescriptor): String {
         val spotifyId = track.spotifyTrackId?.trim().orEmpty()
         if (spotifyId.isNotEmpty()) return "spotify:track:$spotifyId"
-        val raw = track.spowotifyTrackId.substringBefore('|')
-        return raw.ifBlank { track.spowotifyTrackId }
+        val raw = track.spotishitTrackId.substringBefore('|')
+        return raw.ifBlank { track.spotishitTrackId }
     }
 
     /** Starts or clears death and per-track miss cooldowns for [pluginId] from a finished playback attempt. */

@@ -69,7 +69,7 @@ class StreamBridgeTest {
     fun bridgesExamplePluginPipeStreamToMedia3DataSourceAndReadsValidWav() {
         val exampleBinder = ExampleTonePluginFixtureBinder()
         val media = exampleBinder.mediaSource
-        val track = TrackDescriptor(spowotifyTrackId = "spotify:track:test", title = "Sine")
+        val track = TrackDescriptor(spotishitTrackId = "spotify:track:test", title = "Sine")
         val match = media.matchTrack(track)
         val stream = media.resolveStream(track, match)
 
@@ -627,7 +627,7 @@ class StreamBridgeTest {
     fun bridgePopulatesArtworkUriAlbumAndNormalizesFilePaths() {
         val exampleBinder = ExampleTonePluginFixtureBinder()
         val media = exampleBinder.mediaSource
-        val track = TrackDescriptor(spowotifyTrackId = "spotify:track:art", title = "Rip Out Your Eyes")
+        val track = TrackDescriptor(spotishitTrackId = "spotify:track:art", title = "Rip Out Your Eyes")
         val match = media.matchTrack(track)
         val stream = media.resolveStream(track, match)
 

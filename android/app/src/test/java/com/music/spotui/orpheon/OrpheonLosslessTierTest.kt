@@ -127,7 +127,7 @@ class OrpheonLosslessTierTest {
     }
 
     private fun track(quality: String, id: String) = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:$id",
+        spotishitTrackId = "spotify:track:$id",
         spotifyTrackId = id,
         isrc = "TEST00000001",
         title = "Song $id",

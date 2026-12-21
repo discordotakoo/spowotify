@@ -156,7 +156,7 @@ class HostCallbackAndFanOutTest {
             observerFanOut = fanOut,
             listener = object : PluginCallbackListener {
                 override fun onTrackOverrideChanged(pluginId: String, track: TrackDescriptor) {
-                    changes += track.spowotifyTrackId
+                    changes += track.spotishitTrackId
                 }
             },
             clockMs = { 100L },

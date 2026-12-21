@@ -59,8 +59,8 @@ class DangerousWebPlaybackCoordinatorTest {
             override fun registerWebPlaybackEngine(pluginId: String, engine: DangerousWebPlaybackEngine) = Unit
             override fun unregisterWebPlaybackEngine(pluginId: String) = Unit
             override fun reportWebPlaybackState(snapshot: PlaybackSnapshot) = Unit
-            override fun reportWebPlaybackUnavailable(spowotifyTrackId: String, reason: String) = Unit
-            override fun lookupTrackIdForUri(spowotifyTrackId: String): String? = null
+            override fun reportWebPlaybackUnavailable(spotishitTrackId: String, reason: String) = Unit
+            override fun lookupTrackIdForUri(spotishitTrackId: String): String? = null
         }
         var played = false
         val engine = object : DangerousWebPlaybackEngine {

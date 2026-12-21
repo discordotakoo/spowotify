@@ -108,7 +108,7 @@ object PluginLyricsBridge {
         if (uri.isBlank() && title.isNullOrBlank()) return null
 
         val track = TrackDescriptor(
-            spowotifyTrackId = uri,
+            spotishitTrackId = uri,
             spotifyTrackId = cleanId.takeIf { it.isNotEmpty() },
             title = title.orEmpty(),
             artists = listOfNotNull(artist?.takeIf { it.isNotBlank() }),

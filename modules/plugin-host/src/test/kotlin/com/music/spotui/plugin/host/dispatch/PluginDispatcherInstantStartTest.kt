@@ -55,7 +55,7 @@ import org.robolectric.annotation.Config
 class PluginDispatcherInstantStartTest {
 
     private val track = TrackDescriptor(
-        spowotifyTrackId = "spotify:track:1aPqexHVW20OTamBHdWWVL",
+        spotishitTrackId = "spotify:track:1aPqexHVW20OTamBHdWWVL",
         spotifyTrackId = "1aPqexHVW20OTamBHdWWVL",
         title = "Undress Rehearsal",
         preferredQuality = PluginContract.Quality.HIGH,

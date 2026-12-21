@@ -171,7 +171,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
                     Log.w(TAG, "Plugin download ended before completion", error)
                     DownloadResult.Failed(DownloadRules.message(DownloadRules.Failure.OTHER))
                 } finally {
-                    PluginRoutes.endDownload(track.spowotifyTrackId)
+                    PluginRoutes.endDownload(track.spotishitTrackId)
                 }
                 withContext(Dispatchers.Main) {
                     if (!reported.compareAndSet(false, true)) return@withContext
@@ -245,7 +245,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
                     Log.w(TAG, "Lossless copy request ended before completion", error)
                     DownloadResult.Failed(DownloadRules.message(DownloadRules.Failure.OTHER))
                 } finally {
-                    PluginRoutes.endDownload(track.spowotifyTrackId)
+                    PluginRoutes.endDownload(track.spotishitTrackId)
                 }
                 val upgraded = withContext(Dispatchers.IO) {
                     if (outcome !is DownloadResult.Saved) return@withContext false
@@ -662,7 +662,7 @@ class PluginProviderBridge(private val host: PluginHost) : ProviderBridge {
         }
         if (!firstOffer) return
         val track = TrackDescriptor(
-            spowotifyTrackId = uri,
+            spotishitTrackId = uri,
             spotifyTrackId = id,
             title = title.orEmpty(),
             artists = listOfNotNull(artists?.takeIf { it.isNotBlank() }),

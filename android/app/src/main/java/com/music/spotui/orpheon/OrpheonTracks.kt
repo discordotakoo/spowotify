@@ -24,7 +24,7 @@ object OrpheonTracks {
 
     /** Maps [track] to the hook input for [quality] and speculative [ahead] flag. */
     fun map(track: TrackDescriptor, quality: String, ahead: Boolean = false): Map<String, Any?> = linkedMapOf(
-        "id" to (track.spotifyTrackId ?: track.spowotifyTrackId),
+        "id" to (track.spotifyTrackId ?: track.spotishitTrackId),
         "uri" to (track.uri ?: track.spotifyTrackId?.let { "spotify:track:$it" }),
         "title" to track.title,
         "artist" to (track.artists.firstOrNull() ?: ""),

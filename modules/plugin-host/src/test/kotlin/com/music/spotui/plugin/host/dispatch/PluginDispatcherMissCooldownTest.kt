@@ -106,13 +106,13 @@ class PluginDispatcherMissCooldownTest {
             val dispatcher = PluginDispatcher(registry, manager, trust, catalog, conditions)
 
             val likedTrack = TrackDescriptor(
-                spowotifyTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1|hymn for the weekend - sped up + reverb pearl",
+                spotishitTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1|hymn for the weekend - sped up + reverb pearl",
                 spotifyTrackId = "4WMdoLdaXyKO8cPjt5T0D1",
                 title = "hymn for the weekend - sped up + reverb",
                 preferredQuality = PluginContract.Quality.HIGH,
             )
             val playlistTrack = likedTrack.copy(
-                spowotifyTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
+                spotishitTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
             )
 
             val first = dispatcher.resolvePlayback(likedTrack, interactiveTap = true, enrichIdentity = false)
@@ -185,7 +185,7 @@ class PluginDispatcherMissCooldownTest {
             val registry = ProviderRegistry(catalog, trust, ordering, builtInProviders = listOf(direct))
             val dispatcher = PluginDispatcher(registry, manager, trust, catalog, conditions)
             val track = TrackDescriptor(
-                spowotifyTrackId = "spotify:track:2geiOWcT9ivlTne5OLcBh4",
+                spotishitTrackId = "spotify:track:2geiOWcT9ivlTne5OLcBh4",
                 spotifyTrackId = "2geiOWcT9ivlTne5OLcBh4",
                 title = "Heat Waves - Female Version",
                 preferredQuality = PluginContract.Quality.HIGH,
@@ -355,7 +355,7 @@ class PluginDispatcherMissCooldownTest {
                 timeoutConfig = HostTimeoutConfig(extensionLookupBudgetMs = 60L),
             )
             val track = TrackDescriptor(
-                spowotifyTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
+                spotishitTrackId = "spotify:track:4WMdoLdaXyKO8cPjt5T0D1",
                 spotifyTrackId = "4WMdoLdaXyKO8cPjt5T0D1",
                 title = "hymn",
                 preferredQuality = PluginContract.Quality.HIGH,
