@@ -49,11 +49,6 @@ License.
   <img src="docs/assets/screenshots/now-playing.png" width="19%" alt="Now Playing with a looping video backdrop">
   <img src="docs/assets/screenshots/lyrics.png" width="19%" alt="Word-synced lyrics">
   <img src="docs/assets/screenshots/search.png" width="19%" alt="Search and Browse all">
-  <img src="docs/assets/screenshots/settings.png" width="19%" alt="Settings">
-</p>
-
-<p align="center">
-  <img src="docs/assets/screenshots/tv-link.png" width="78%" alt="Spowotify TV, linking a phone">
 </p>
 
 ## Download
@@ -266,5 +261,5 @@ terms of the services they connect. See [NOTICE.md](NOTICE.md) for the full noti
 attributions, and [`licenses/`](licenses) for third-party licence texts.
 
 <div align="center">
-<sub>Made by O.B.L. and the Spowotify contributors.</sub>
+<sub>Made by Otakoo and the Spowotify contributors.</sub>
 </div>
