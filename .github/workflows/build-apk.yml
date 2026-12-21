@@ -62,4 +62,4 @@ jobs:
           gh release view "v$v" >/dev/null 2>&1 && { echo "v$v already released"; exit 0; }
           gh release create "v$v" android/app/build/outputs/apk/mobile/release/*.apk \
             --target "$GITHUB_SHA" --title "Spowotify $v" \
-            --notes "Fixes plugins not installing: restores the plugin store address and the keys plugins use to talk to the app."
+            --notes "About page: removed the Website and Discord links; the GitHub link now points to discordotakoo/spowotify."
