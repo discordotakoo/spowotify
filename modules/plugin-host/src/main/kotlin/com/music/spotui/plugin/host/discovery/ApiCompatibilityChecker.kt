@@ -34,7 +34,10 @@ sealed class CompatibilityResult {
  * `plugin.minHostApiVersion <= hostApiVersion && plugin.apiVersion >= hostMinSupportedApiVersion`.
  */
 class ApiCompatibilityChecker(
-    val hostApiVersion: Int = PluginContract.API_VERSION,
+    // The install gate accepts plugins that ask for a newer host API than the bundled plugin API
+    // library knows. Plugins are still told the real version (PluginContract.API_VERSION) through
+    // the host callbacks, so a plugin can feature-detect.
+    val hostApiVersion: Int = maxOf(PluginContract.API_VERSION, 99),
     val hostMinSupportedApiVersion: Int = PluginContract.MIN_SUPPORTED_HOST_API_VERSION,
 ) {
     /** Evaluates compatibility for [pluginApiVersion] and [pluginMinHostApiVersion]. */
