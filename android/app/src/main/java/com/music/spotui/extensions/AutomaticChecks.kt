@@ -111,7 +111,7 @@ object AutomaticChecks {
     }
 
     /** Storage key an extension writes its prepared start address to (see `signInRuntimeUrl`). */
-    internal const val KEY_AUTH_START_URL = "spowotify.auth.start_url"
+    internal const val KEY_AUTH_START_URL = "spotishit.auth.start_url"
 
     /** True when [plugin]'s sign-in is a browser check that needs no account. */
     @JvmStatic
@@ -297,7 +297,7 @@ object AutomaticChecks {
             runCatching {
                 val broker = host.bundleRepository.storageBrokerFor(id)
                 if (!cookies.isNullOrBlank()) broker.putString(ExtensionStorage.KEY_AUTH_COOKIES, cookies)
-                if (!userAgent.isNullOrBlank()) broker.putString("spowotify.auth.user_agent", userAgent)
+                if (!userAgent.isNullOrBlank()) broker.putString("spotishit.auth.user_agent", userAgent)
                 broker.putString(ExtensionStorage.KEY_AUTH_DONE_URL, doneUrl)
                 broker.reloadFromDisk()
                 host.bindingManager.clearStatus(id)

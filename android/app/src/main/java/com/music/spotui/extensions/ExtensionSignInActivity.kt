@@ -246,7 +246,7 @@ class ExtensionSignInActivity : Activity() {
             val broker = host.bundleRepository.storageBrokerFor(extensionId)
             if (cookies.isNotBlank()) broker.putString(ExtensionStorage.KEY_AUTH_COOKIES, cookies)
             val userAgent = runCatching { webView?.settings?.userAgentString }.getOrNull().orEmpty()
-            if (userAgent.isNotBlank()) broker.putString("spowotify.auth.user_agent", userAgent)
+            if (userAgent.isNotBlank()) broker.putString("spotishit.auth.user_agent", userAgent)
             broker.putString(ExtensionStorage.KEY_AUTH_DONE_URL, url)
             broker.reloadFromDisk()
             host.bindingManager.clearStatus(extensionId)

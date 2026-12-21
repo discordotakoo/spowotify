@@ -71,7 +71,7 @@ object SpotifyAccountPool {
     const val MAIN_ID = "main"
 
     /** Token extra that names the account a host-account token belongs to. */
-    const val EXTRA_ACCOUNT_KEY = "spowotify.auth.account_key"
+    const val EXTRA_ACCOUNT_KEY = "spotishit.auth.account_key"
 
     /** Sidify requests a licence for every track it prepares. */
     const val SIDIFY_ID = "com.music.spotui.plugin.sidify"

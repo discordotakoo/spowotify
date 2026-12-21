@@ -210,7 +210,7 @@ data class VerifiedCatalog(
  */
 object ExtensionCatalogClient {
 
-    const val DEFAULT_INDEX_URL: String = "https://obeliskbots.us/spowotify/extensions.json"
+    const val DEFAULT_INDEX_URL: String = "https://obeliskbots.us/spotishit/extensions.json"
     private const val CONNECT_TIMEOUT_MS = 8_000
     private const val READ_TIMEOUT_MS = 12_000
     private const val MAX_INDEX_BYTES = 1024 * 1024

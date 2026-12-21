@@ -76,9 +76,9 @@ data class DeviceConditions(
     }
 
     companion object {
-        const val EXTRA_IS_METERED: String = "spowotify.host.is_metered"
-        const val EXTRA_DATA_SAVER_ACTIVE: String = "spowotify.host.data_saver_active"
-        const val EXTRA_BATTERY_SAVER_ACTIVE: String = "spowotify.host.battery_saver_active"
-        const val EXTRA_SCREEN_INTERACTIVE: String = "spowotify.host.screen_interactive"
+        const val EXTRA_IS_METERED: String = "spotishit.host.is_metered"
+        const val EXTRA_DATA_SAVER_ACTIVE: String = "spotishit.host.data_saver_active"
+        const val EXTRA_BATTERY_SAVER_ACTIVE: String = "spotishit.host.battery_saver_active"
+        const val EXTRA_SCREEN_INTERACTIVE: String = "spotishit.host.screen_interactive"
     }
 }

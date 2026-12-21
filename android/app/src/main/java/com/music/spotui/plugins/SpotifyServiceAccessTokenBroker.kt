@@ -113,6 +113,6 @@ class SpotifyServiceAccessTokenBroker(
         private const val TOKEN_LIFETIME_MS = 5 * 60 * 1000L
 
         /** Token extra naming the host account, so an extension can keep per-account state. */
-        const val EXTRA_ACCOUNT_KEY = "spowotify.auth.account_key"
+        const val EXTRA_ACCOUNT_KEY = "spotishit.auth.account_key"
     }
 }

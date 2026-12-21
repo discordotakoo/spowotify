@@ -429,6 +429,6 @@ class ProviderRegistry(
          * Optional comma-separated quality tiers inside [PluginInfo.extras] if a plugin
          * chooses to advertise supported tiers (`"128,320,lossless,hires,atmos"`).
          */
-        const val EXTRA_SUPPORTED_QUALITY_TIERS: String = "spowotify.plugin.quality_tiers"
+        const val EXTRA_SUPPORTED_QUALITY_TIERS: String = "spotishit.plugin.quality_tiers"
     }
 }

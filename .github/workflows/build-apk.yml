@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -44,3 +44,22 @@ jobs:
           name: spowotify-mobile-apk
           path: android/app/build/outputs/apk/mobile/release/*.apk
           if-no-files-found: error
+
+      - name: Check plugin store
+        continue-on-error: true
+        run: |
+          for n in spotishit spowotify; do
+            code=$(curl -sS -o "$n.json" -w '%{http_code}' -A 'Spowotify-ExtensionHost/1.2 (Android)' "https://obeliskbots.us/$n/extensions.json")
+            echo "::notice::$n catalog HTTP $code"
+          done
+          jq -r '.extensions[] | "\(.id) minHostApi=\(.minHostApi)"' spotishit.json | while read -r l; do echo "::notice::$l"; done
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' android/app/build.gradle.kts | head -1)
+          gh release view "v$v" >/dev/null 2>&1 && { echo "v$v already released"; exit 0; }
+          gh release create "v$v" android/app/build/outputs/apk/mobile/release/*.apk \
+            --target "$GITHUB_SHA" --title "Spowotify $v" \
+            --notes "Fixes plugins not installing: restores the plugin store address and the keys plugins use to talk to the app."

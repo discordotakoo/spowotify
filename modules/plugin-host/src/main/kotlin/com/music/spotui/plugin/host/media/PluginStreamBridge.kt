@@ -360,7 +360,7 @@ class PluginStreamBridge(
          * then gives the final length. To be moved into `PluginContract.ExtraKeys` with the next
          * plugin API release.
          */
-        const val EXTRA_PROGRESSIVE_FD: String = "spowotify.progressive_fd"
+        const val EXTRA_PROGRESSIVE_FD: String = "spotishit.progressive_fd"
 
         /**
          * True when [streamResult] is read while its extension still writes it: a pipe, or a
