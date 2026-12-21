@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- The AI DJ button: the DJ ring, with a turning light around it while the DJ plays. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wgt_dj_box"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:contentDescription="@string/widget_dj_start">
+
+    <ProgressBar
+        android:id="@+id/wgt_dj_halo"
+        style="@android:style/Widget.ProgressBar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/wgt_dj_halo"
+        android:indeterminateDuration="2600"
+        android:indeterminateOnly="true"
+        android:interpolator="@android:anim/linear_interpolator"
+        android:maxWidth="2000dp"
+        android:maxHeight="2000dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/wgt_dj_btn"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:padding="3dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/wgt_ic_dj" />
+</FrameLayout>

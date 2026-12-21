@@ -1,0 +1,96 @@
+/*
+ * Spowotify - an open music player framework.
+ * Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+ * upstream projects listed in NOTICE.md, whose authors retain their copyright.
+ *
+ * This file is part of Spowotify and is distributed under the terms of the
+ * GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+ * the project root. Spowotify is not affiliated with, endorsed by, or
+ * sponsored by any music streaming service.
+ */
+
+// Spowotify for Wear OS: a remote for the phone app, and a speaker for it.
+//
+// The Wear OS Data Layer connects only apps with the same application id and the same signing
+// key, so the watch app uses the phone app's id. Release APKs are signed like the phone's (see
+// tools/direct/inject.py, task signWearApk).
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "com.music.spotui.wear"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.music.spowotify"
+        minSdk = 30
+        targetSdk = 34
+        versionCode = 15
+        versionName = "1.3.2"
+    }
+
+    sourceSets.getByName("main").java.srcDir("shared")
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // Signed with the update key afterwards (signWearApk); debug-signed in between.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.activity:activity-compose:1.9.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
+    implementation(platform("androidx.compose:compose-bom:2025.09.00"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.ui:ui-graphics")
+    implementation("androidx.wear.compose:compose-material3:1.5.0")
+    implementation("androidx.wear.compose:compose-foundation:1.5.0")
+    implementation("androidx.wear.compose:compose-navigation:1.5.0")
+    implementation("androidx.wear.tiles:tiles:1.5.0")
+    implementation("androidx.concurrent:concurrent-futures:1.2.0")
+    implementation("androidx.wear.protolayout:protolayout:1.3.0")
+    implementation("androidx.wear.protolayout:protolayout-material:1.3.0")
+    implementation("com.google.android.gms:play-services-wearable:19.0.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("androidx.media3:media3-exoplayer:1.10.1")
+    implementation("androidx.media3:media3-session:1.10.1")
+    testImplementation("junit:junit:4.13.2")
+}
+
+// Signs the release APK with the same key as the phone app, so the Data Layer pairs the two.
+val workspace = rootProject.projectDir.parentFile
+tasks.register("signWearApk", Exec::class) {
+    dependsOn("assembleRelease")
+    val apk = layout.buildDirectory.file("outputs/apk/release/wear-release.apk").get().asFile
+    val signed = workspace.resolve("out-share/spowotify-wear.apk")
+    workingDir = workspace
+    commandLine("python", "android/tools/direct/inject.py", apk.absolutePath, "--output", signed.absolutePath)
+    if (workspace.resolve("tools/signing/spowotify-update.keystore").isFile) args("--release")
+    inputs.file(apk)
+    outputs.file(signed)
+}

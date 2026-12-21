@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Widget picker preview of the cover widget: artwork across the widget with the controls on it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="#FF7C5CFF"
+        android:pathData="M24,0H136A24,24 0 0 1 160,24V136A24,24 0 0 1 136,160H24A24,24 0 0 1 0,136V24A24,24 0 0 1 24,0Z" />
+    <path
+        android:fillColor="#FFE2457A"
+        android:pathData="M0,90L60,48L160,110V136A24,24 0 0 1 136,160H24A24,24 0 0 1 0,136Z" />
+    <path
+        android:fillColor="#FFFF8A3D"
+        android:pathData="M112,30a16,16 0 1 0 0.01,0Z" />
+    <path
+        android:fillColor="#99000000"
+        android:pathData="M0,104H160V136A24,24 0 0 1 136,160H24A24,24 0 0 1 0,136Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14,118H84A3,3 0 0 1 84,124H14A3,3 0 0 1 14,118ZM14,132H62A2.5,2.5 0 0 1 62,137H14A2.5,2.5 0 0 1 14,132Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M132,112a16,16 0 1 0 0.01,0Z" />
+    <path
+        android:fillColor="#FF2A1F36"
+        android:pathData="M127,121V135L139,128Z" />
+</vector>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<resources>
+    <!-- Window motion of Settings and the studio windows it opens (SettingsKit.motion). -->
+    <style name="SettingsMotion">
+        <item name="android:windowEnterAnimation">@anim/settings_enter</item>
+        <item name="android:windowExitAnimation">@anim/settings_exit</item>
+    </style>
+
+    <!-- The same motion for the full-screen activities opened from Settings (Themes studio,
+         Spotify accounts), so every Settings destination moves alike. -->
+    <style name="SettingsActivityAnimations" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/settings_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/settings_hold</item>
+        <item name="android:activityCloseEnterAnimation">@anim/settings_hold</item>
+        <item name="android:activityCloseExitAnimation">@anim/settings_exit</item>
+    </style>
+
+    <!-- Theme of the full-screen activities opened from Settings: true black behind their content. -->
+    <style name="Theme.SettingsActivity" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:windowAnimationStyle">@style/SettingsActivityAnimations</item>
+    </style>
+</resources>

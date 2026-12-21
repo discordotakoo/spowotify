@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Colours that Android Auto uses for Spowotify: the Midnight Iris accent (lavender) and its
+     pink highlight, the colours of the palette a new install starts with. The car screens use
+     the listener's own palette where the host accepts custom colours (see auto/CarStyle.kt). -->
+<resources>
+    <!-- Read by the Car App Library host through the androidx.car.app.theme meta-data. -->
+    <style name="SpowotifyCarAppTheme">
+        <item name="carColorPrimary">#BBA5FF</item>
+        <item name="carColorPrimaryDark">#BBA5FF</item>
+        <item name="carColorSecondary">#F397CB</item>
+        <item name="carColorSecondaryDark">#F397CB</item>
+    </style>
+
+    <!-- Read by Android Auto for the media library screens through the
+         com.google.android.gms.car.application.theme meta-data. -->
+    <style name="SpowotifyCarMediaTheme">
+        <item name="android:colorPrimaryDark">#10101C</item>
+        <item name="android:colorAccent">#BBA5FF</item>
+    </style>
+</resources>

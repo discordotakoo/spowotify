@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Icon for the Android Auto library tree, drawn white so the car can tint it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,11L12,4L20,11L20,20L14,20L14,14L10,14L10,20L4,20Z" />
+</vector>

@@ -1,0 +1,191 @@
+/*
+ * Spowotify - an open music player framework.
+ * Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+ * upstream projects listed in NOTICE.md, whose authors retain their copyright.
+ *
+ * This file is part of Spowotify and is distributed under the terms of the
+ * GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+ * the project root. Spowotify is not affiliated with, endorsed by, or
+ * sponsored by any music streaming service.
+ */
+package com.music.spotui.plugin.host.dispatch
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+
+/**
+ * Measures how each playback source answers on this device: how long it takes to return a
+ * playable stream, and how often it has the song at all.
+ *
+ * The dispatcher records one sample for every lookup it asks a source for while choosing what to
+ * play. Answers from a cache are not recorded, because they say nothing about the source's own
+ * speed. A lookup that another source overtook is recorded as [Outcome.OVERTAKEN] with the time
+ * it had taken until then. Samples are kept apart for the lossless tiers and the others, at most
+ * [MAX_SAMPLES] per source and tier and for at most [MAX_AGE_MS], and survive restarts in [file].
+ */
+class SourceTimings(
+    private val file: File?,
+    private val clock: () -> Long = System::currentTimeMillis,
+) {
+    /** How one lookup ended. */
+    enum class Outcome {
+        /** The source returned a playable stream. */
+        SERVED,
+        /** The source answered that it does not have the song. */
+        MISSING,
+        /** The source failed, timed out or needed a sign-in. */
+        FAILED,
+        /** Another source answered first and the lookup was stopped. */
+        OVERTAKEN,
+    }
+
+    /** One recorded lookup. */
+    data class Sample(val atMs: Long, val ms: Long, val outcome: Outcome)
+
+    /** The measured behaviour of one source at one tier class. */
+    data class Summary(
+        val providerId: String,
+        val lossless: Boolean,
+        val samples: Int,
+        val served: Int,
+        val missing: Int,
+        val failed: Int,
+        val overtaken: Int,
+        /** Median time to a playable stream, or null with no served lookup. */
+        val medianServedMs: Long?,
+        /** Median time until a lookup ended without a stream, or null with none. */
+        val medianUnservedMs: Long?,
+    ) {
+        /** Share of lookups that returned a stream, 0..1. */
+        val servedRate: Float get() = if (samples == 0) 0f else served.toFloat() / samples
+    }
+
+    private val lock = Any()
+    private var loaded = false
+    private val samples = HashMap<String, ArrayDeque<Sample>>()
+    private val saveQueued = AtomicBoolean(false)
+    private val writer = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "SourceTimings").apply { isDaemon = true }
+    }
+    private val _revision = MutableStateFlow(0)
+
+    /** Increases after every recorded sample, so screens can read the summaries again. */
+    val revision: StateFlow<Int> = _revision.asStateFlow()
+
+    /** Records one lookup of [providerId] at a lossless tier ([lossless]) or another tier. */
+    fun record(providerId: String, lossless: Boolean, outcome: Outcome, ms: Long) {
+        if (providerId.isBlank() || ms < 0) return
+        synchronized(lock) {
+            load()
+            val list = samples.getOrPut(key(providerId, lossless)) { ArrayDeque() }
+            list.addLast(Sample(clock(), ms, outcome))
+            while (list.size > MAX_SAMPLES) list.removeFirst()
+        }
+        _revision.value = _revision.value + 1
+        scheduleSave()
+    }
+
+    /** The summary of [providerId] at the lossless tiers ([lossless]) or the others. */
+    fun summary(providerId: String, lossless: Boolean): Summary {
+        val list = synchronized(lock) {
+            load()
+            fresh(samples[key(providerId, lossless)].orEmpty())
+        }
+        val served = list.filter { it.outcome == Outcome.SERVED }
+        val unserved = list.filter { it.outcome != Outcome.SERVED }
+        return Summary(
+            providerId = providerId,
+            lossless = lossless,
+            samples = list.size,
+            served = served.size,
+            missing = list.count { it.outcome == Outcome.MISSING },
+            failed = list.count { it.outcome == Outcome.FAILED },
+            overtaken = list.count { it.outcome == Outcome.OVERTAKEN },
+            medianServedMs = median(served.map { it.ms }),
+            medianUnservedMs = median(unserved.map { it.ms }),
+        )
+    }
+
+    /** Removes every sample, for example after the listener resets the recommendations. */
+    fun clear() {
+        synchronized(lock) {
+            load()
+            samples.clear()
+        }
+        _revision.value = _revision.value + 1
+        scheduleSave()
+    }
+
+    private fun fresh(list: Collection<Sample>): List<Sample> {
+        val now = clock()
+        return list.filter { now - it.atMs in 0..MAX_AGE_MS }
+    }
+
+    private fun key(providerId: String, lossless: Boolean) = providerId + if (lossless) "|L" else "|S"
+
+    private fun load() {
+        if (loaded) return
+        loaded = true
+        val text = runCatching { file?.takeIf { it.isFile }?.readText() }.getOrNull() ?: return
+        runCatching {
+            val root = JSONObject(text)
+            for (name in root.keys()) {
+                val array = root.optJSONArray(name) ?: continue
+                val list = ArrayDeque<Sample>()
+                for (i in 0 until array.length()) {
+                    val item = array.optJSONArray(i) ?: continue
+                    val outcome = runCatching { Outcome.valueOf(item.optString(2)) }.getOrNull() ?: continue
+                    list.addLast(Sample(item.optLong(0), item.optLong(1), outcome))
+                }
+                if (list.isNotEmpty()) samples[name] = list
+            }
+        }
+    }
+
+    private fun scheduleSave() {
+        val target = file ?: return
+        if (!saveQueued.compareAndSet(false, true)) return
+        writer.execute {
+            saveQueued.set(false)
+            val text = synchronized(lock) {
+                val root = JSONObject()
+                for ((name, list) in samples) {
+                    val kept = fresh(list)
+                    if (kept.isEmpty()) continue
+                    root.put(name, JSONArray(kept.map { JSONArray(listOf(it.atMs, it.ms, it.outcome.name)) }))
+                }
+                root.toString()
+            }
+            runCatching {
+                target.parentFile?.mkdirs()
+                val temp = File(target.parentFile, target.name + ".tmp")
+                temp.writeText(text)
+                if (!temp.renameTo(target)) {
+                    target.delete()
+                    temp.renameTo(target)
+                }
+            }
+        }
+    }
+
+    companion object {
+        /** Samples kept per source and tier class. */
+        const val MAX_SAMPLES: Int = 40
+
+        /** Samples older than this are no longer used: 30 days. */
+        const val MAX_AGE_MS: Long = 30L * 24 * 60 * 60 * 1000
+
+        internal fun median(values: List<Long>): Long? {
+            if (values.isEmpty()) return null
+            val sorted = values.sorted()
+            val mid = sorted.size / 2
+            return if (sorted.size % 2 == 1) sorted[mid] else (sorted[mid - 1] + sorted[mid]) / 2
+        }
+    }
+}

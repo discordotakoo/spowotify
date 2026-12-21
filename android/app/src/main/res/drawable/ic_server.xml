@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Icon for the listener's own music servers: two stacked server units with a light and a slot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M4.5,3h15a1.5,1.5 0,0 1,1.5 1.5v5a1.5,1.5 0,0 1,-1.5 1.5h-15a1.5,1.5 0,0 1,-1.5 -1.5v-5a1.5,1.5 0,0 1,1.5 -1.5zM5.8,7a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0zM11,6.25h6.5v1.5h-6.5zM4.5,13h15a1.5,1.5 0,0 1,1.5 1.5v5a1.5,1.5 0,0 1,-1.5 1.5h-15a1.5,1.5 0,0 1,-1.5 -1.5v-5a1.5,1.5 0,0 1,1.5 -1.5zM5.8,17a1.2,1.2 0,1 0,2.4 0a1.2,1.2 0,1 0,-2.4 0zM11,16.25h6.5v1.5h-6.5z" />
+</vector>

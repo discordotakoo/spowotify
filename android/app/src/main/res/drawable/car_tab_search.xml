@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Tab icon for car search. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M10.5,4a6.5,6.5 0,1 1,0,13a6.5,6.5 0,1 1,0,-13zM15.3,15.3L20,20"/>
+</vector>

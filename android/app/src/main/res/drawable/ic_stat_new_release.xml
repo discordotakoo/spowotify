@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Status bar icon for new-release notifications: a music note with a small sparkle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,17.5a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,4h2v13.5h-2z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,4c2.6,0.4 5,2.1 5,5.6c-1.1,-1.6 -2.9,-2.4 -5,-2.6z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M19,1.5l0.9,2.1l2.1,0.9l-2.1,0.9l-0.9,2.1l-0.9,-2.1l-2.1,-0.9l2.1,-0.9z" />
+</vector>

@@ -1,0 +1,193 @@
+Spicy Lyrics by Spikerko
+https://github.com/Spikerko/spicy-lyrics
+Port foundation: c22a9d73249c6129eb9be9204c1e2a1e66a84770
+Fidelity review: fcc5f836232e2f5e1690d744f9c1400ea6201f0d and installed Windows Spicy Lyrics 6.3.142
+Android data-format and animation port. Licensed under AGPL-3.0.
+
+BitChord by Kushagra Singh and contributors
+https://github.com/kushagrasinghx/BitChord
+Port source: 06b658585891248bb7dafa117000b22540a96673
+Adapted: the synced-lyrics panel (line model, word growth, sweep and glow drawing, pause dots, duet lanes),
+the lyric clock and the list of version words used to tell recordings apart.
+Files: android/app/src/main/java/com/music/spotui/lyrics/studio/*.kt, android/app/src/main/java/com/music/spotui/lyrics/LyricsMatch.java
+Also adapted (same port source): Replay. The listening recorder and monthly statistics store
+(data/stats: ListeningStats, ListeningRecorder, BucketMath, ArtistFacts), the Replay page, credit
+cards, story slides, share posters and share sheets (ui/replay), the December year story with its
+slides, motion, best-part clips and share sheet (ui/replay/year), the Replay strings, and the unit
+tests for them. Changes: catalog artist pictures and album details come from Spowotify's catalog
+client instead of YouTube Music; the best part of a song comes from synced lyrics only and plays
+from a saved or local copy; artwork loads through Glide; cross-device listening sync is not included.
+Files: android/app/src/main/java/com/music/spotui/replay/**, android/app/src/main/res/values/replay_strings.xml,
+android/app/src/test/java/com/music/spotui/replay/**
+Also adapted (same port source): the transition rules of Automix from shared/.../playback/smart/TransitionPolicy.kt:
+the loud reference at the 85th percentile of a song's levels, music counted as audible within a tenth of that
+energy (audibleSecondsBetween), the 12 second limit on audible music cut from the end of the outgoing song
+(MAX_DISCARDED_MUSIC_SECONDS) and the folding of tempos into one octave (alignTempoOctave). Changes: Spowotify
+measures each song while it plays instead of analysing the file ahead, uses no downloaded models, does not change
+the speed of either song, and only aligns a blend to the beat when the tempos already match.
+Files: android/app/src/main/java/com/music/spotui/automix/*
+Also adapted (same port source): the style of the Settings icons from sharedUi/.../ui/icons/BitChordIcons.kt
+(one colour, round caps and joins, outlines on a 24 unit grid) and the shapes of its speed gauge, star, chevron
+and clock. The other Settings icons are drawn for Spowotify in that style.
+Files: android/app/src/main/java/com/music/spotui/stream/SettingsGlyphs.java
+Also adapted (same port source): the grouped layout of the settings screens in
+app/.../ui/screens/SettingsSheet.kt (black background, rounded groups of rows with hairlines that start at the
+text, uppercase group headers, row heights and insets). Changes: Spowotify builds it with Android views, not
+Compose, and uses its own colours, icons and motion.
+Files: android/app/src/main/java/com/music/spotui/stream/SettingsKit.java
+Also adapted (same port source): the Best Part feature of Now Playing from sharedUi/.../ui/player/PlayerControls.kt
+with the best-part rules of app/.../ui/replay/year/BestPart.kt, now fed by the "Most replayed" curve of the song's
+YouTube Music upload; the idea of the music video switch from app/.../ui/player/MusicVideoPlayer.kt (the
+video's sound in the main player, a silent picture held to its clock by a seek on large drifts and a small speed
+change on small ones); and the reading of YouTube streams as bounded ranges with the total from the address's
+"clen" value and headers that repeat the client named in its "c=" value, from
+app/.../playback/ChunkedDataSource.kt and shared/.../data/innertube/PlayerClient.kt. Changes: Spowotify finds
+the upload and the video by its own title, artist, version-word and length rules, uses only a video whose length
+matches the track for the curve, switches back to the song's own source at the same moment of the song, and
+offers both as rows of the Now Playing menu rather than controls over the cover.
+Files: android/app/src/main/java/com/music/spotui/bestpart/*.kt, android/app/src/main/java/com/music/spotui/youtube/YouTubeTrackMatch.kt,
+android/app/src/main/java/com/music/spotui/video/MusicVideoMode.kt, android/app/src/main/java/com/music/spotui/video/RangedReadDataSource.kt,
+android/app/src/main/java/com/music/spotui/ui/screens/NowVideo.kt
+Also adapted (commit 84e796cd9145d7e4f3ded092b40fcdda0d31b5b2): the rework of the music video switch. From
+shared/.../playback/VersionAudioAligner.kt, the measurement of the offset between two versions of a recording
+(RMS envelopes of 40 ms windows every 10 ms, normalized cross-correlation over 40 s either way with at least
+3 s of overlap, a confidence floor of 0.40 and no trust in a best shift on the edge of the searched range);
+from app/.../playback/PlaybackService.kt, the version swap that keeps the outgoing version playing while the
+other starts, then crossfades the two with equal-power gains and a headroom trim from CrossfadeController.kt;
+from app/.../ui/player/MusicVideoPlayer.kt, one shared silent picture player claimed by the surface with the
+highest priority, a seek that aims ahead by the measured seek time, the exact frame while paused, and a lower
+picture height after a decoding or address failure; from app/.../ui/player/MusicVideoLayout.kt and
+FullscreenVideoPlayer.kt, the full-width video in Now Playing with a quality menu and a full-screen button, the
+landscape full-screen player and the video in the mini player. Changes: Spowotify measures the video against
+the song's own YouTube Music upload, because it does not read YouTube Music's signed-in song and video pairing;
+the switch starts the other version through Spowotify's normal start path in a new player held silent by
+PlayerVolume until it plays; offsets are kept on the phone (files/video-offsets.json).
+Files: android/app/src/main/java/com/music/spotui/video/VersionAligner.kt,
+android/app/src/main/java/com/music/spotui/video/MusicVideoEngine.kt, android/app/src/main/java/com/music/spotui/video/MusicVideoActivity.kt,
+android/app/src/main/java/com/music/spotui/video/MusicVideoMode.kt,
+android/app/src/main/java/com/music/spotui/ui/screens/NowVideo.kt, android/app/src/main/java/com/music/spotui/di/SongPlayer.kt (blendRestart)
+Licensed under GPL-3.0.
+
+Revera AA by hunter-pkg and contributors
+https://github.com/hunter-pkg/Revera-AA
+Reference commit: 169a5246aa707e270e0c9392dff05511ee91a1f9
+Used as a feature reference only: the Android Auto features it offers (tabs with icons for Home, Library,
+Podcasts and Downloads; Home shelves; an Artists list and artist pages with a radio item, top songs and albums;
+new episodes and followed shows; a Shuffle item at the top of each list and lists that continue into song radio;
+Like, Shuffle, song radio and repeat buttons; the queue with covers; search and voice requests by name with
+shuffle; the recent root for resuming; covers served through a content provider; loading when the car connects).
+No code was copied. Spowotify's implementation is its own, on Media3's library session and Spowotify's queue.
+Files: android/app/src/main/java/com/music/spotui/auto/*.kt,
+android/app/src/main/java/com/music/spotui/ui/notification/PlaybackService.kt,
+android/app/src/main/java/com/music/spotui/play/ListEnd.kt (continueWithRadio)
+Licensed under GPL-3.0.
+
+Laya by impin2rex and contributors
+https://github.com/impin2rex/Laya
+Reference commit: a05ffb61cebfa07bf3d615586949060b6047a22c
+Adapted: the PaxSenix provider (the Apple Music lyrics answer of lyrics.paxsenix.org, read for its TTML), the
+Megalobiz provider and the BiniLyrics provider (search by name, album and length, then the lyrics file named in
+the answer). Changes: the Apple Music song id comes from Apple's public iTunes Search service instead of a
+token read from Apple's web player; Megalobiz is asked through its public lyrics service
+(api.megalobiz.com/api/public/v1) instead of its pages, and the sheet's page is kept as the credit link;
+BiniLyrics now forwards to lrc.red, so its matcher is asked at lrc.red's address and a match with the playing
+recording's own code is left to Spowotify's existing lrc.red lookup. Matching uses Spowotify's title, version,
+artist and length rules (LyricsMatch).
+Followed, not copied: the reverb controls of its sound effects (mix, decay, pre-delay, damping and width, and the
+Room, Hall, Plate and Cathedral presets). Spowotify's reverb is its own Freeverb-style network.
+Files: android/app/src/main/java/com/music/spotui/stream/LyricsMoreSources.java,
+android/app/src/main/java/com/music/spotui/stream/Reverb.java,
+android/app/src/main/java/com/music/spotui/stream/SoundProcessor.java, android/app/src/main/java/com/music/spotui/stream/TuneUi.java
+Also followed, not copied: the features of its Previews feed, bit-perfect USB output, WebDAV library, AI
+karaoke and Wear OS app, and the request it sends to Shazam's tag service (address, JSON body with the
+fingerprint's data address and length, answer fields). Spowotify's implementations are its own: the karaoke
+runs the Ultimate Vocal Remover MDX-Net model through ONNX Runtime in segments of about 5.8 s ahead of the
+player, aligns them by correlation with the playing audio and falls back to a band-limited centre-channel
+reduction; the watch app follows the phone's queue over the Wear OS Data Layer, plays on the watch through
+the phone's stream relay and sends recognition fingerprints through the phone, with a fixed request body.
+Files: android/app/src/main/java/com/music/spotui/preview/*.kt, android/app/src/main/java/com/music/spotui/audio/BitPerfect*.kt,
+android/app/src/main/java/com/music/spotui/karaoke/*.kt, android/wear/**, android/app/src/mobile/java/com/music/spotui/wear/*.kt,
+and the WebDAV extension, which is developed in its own repository
+Licensed under GPL-3.0.
+
+Ultimate Vocal Remover by Anjok07, aufr33 and contributors
+https://github.com/Anjok07/ultimatevocalremovergui (MIT)
+Used: the MDX-Net vocal model UVR_MDXNET_9482.onnx (29,704,436 bytes, SHA-256
+f4f365207c56deb115bceedff3ad8fe98a751c745f9e370cecec6226b8b47184), downloaded on first use of karaoke from
+https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR_MDXNET_9482.onnx, and its
+spectrogram settings (n_fft 6144, hop 1024, 2048 frequency bins, 256 frames, compensation 1.035). The model
+file is not part of the APK.
+Files: android/app/src/main/java/com/music/spotui/karaoke/KaraokeModel.kt, MdxStft.kt, MdxSeparator.kt
+
+SongRec by Marin Moulinier and contributors
+https://github.com/marin-m/SongRec (GPL-3.0)
+Followed, not copied: the description of the audio fingerprint (16 kHz mono, 128-sample steps, 2048-point
+Hann-windowed FFT, peak spreading and picking in four frequency bands, the binary header and CRC-32).
+Spowotify's Kotlin implementation is its own; during development its output for test signals was compared
+byte for byte with shazamio 0.4.0.1 (MIT), a Python port of the same description.
+Files: android/wear/shared/com/music/spotui/wear/shared/RecognitionSignature.kt
+
+Revera by caruno-git and contributors
+https://github.com/caruno-git/Revera
+Port source: 78e6d58bc46a157bd0d386fc18bd9b7376cb1d14
+Adapted: the catalog operations and response fields for podcast shows (queryShowMetadataV2), show episodes
+(queryPodcastEpisodes), single episodes (getEpisodeOrChapter) and the complete artist discography
+(queryArtistDiscographyAll), the episode audio address lookup, the followed-shows library filter and the
+show page layout (header, follow button, episode rows with progress and a played mark).
+Files: android/spotify/src/main/kotlin/com/metrolist/spotify/Spotify.kt (podcast and discography requests),
+android/spotify/src/main/kotlin/com/metrolist/spotify/SpotifyHashProvider.kt,
+android/app/src/main/java/com/music/spotui/podcast/*.kt, android/app/src/main/java/com/music/spotui/ui/screens/ShowScreen.kt
+Also adapted (same port source): the lyrics translation request from LyricTranslate.kt, which sends every line
+of a song in one request and maps the answer back by line, and the parsing of its answer.
+Files: android/app/src/main/java/com/music/spotui/lyrics/LyricsTranslator.kt
+Also adapted (same port source): the layout of the current-line lyrics strip under the cover from
+base/app/.../ui/immersive/player/PlayerControls.kt (CurrentLyricStrip: the sung line, a slide on each new line,
+a tap opening the lyrics), and the "Go to song radio" row of its song menu (PlayerViewModel.goToSongRadio: the
+track's station playlist opened as a playlist page). Revera is based on Myspoti (https://github.com/kota-zo/myspoti),
+GPL-3.0. Changes: Spowotify's own code on its lyrics data and timing settings, with one line at a time, a
+character sweep drawn by clipping, pause dots and a strip that keeps its room while lyrics load; the strip is off
+until switched on from the Now Playing menu.
+Files: android/app/src/main/java/com/music/spotui/ui/screens/NowLyricStrip.kt,
+android/app/src/main/java/com/music/spotui/ui/viewmodel/PlayerViewModel.kt (goToSongRadio)
+Licensed under GPL-3.0.
+
+Also followed (port source cc81ec81f5bca181ba800322de790d8270f2ca4d): the Orpheon extension API as Revera and
+Myspoti run it, so that extensions written for them run in Spowotify unchanged: the members of the `myspoti`
+object in base/extensions/.../prelude.js (http.all, sources.race, spotify.<area>.<method>, ui.refresh,
+page.post, work.whenOnline, util), the block rules of Blocks.kt (block types and limits per surface, item uri
+kinds, the page content security policy and the GET-only request rule of an extension page), the hidden first
+attempt of auth.open (a page that reaches its callback within eight seconds is never shown), the order and
+fields of the track, playback and queue events, the lyrics and lyrics-romanize hook formats, and the manifest
+fields welcome and replaces. Changes: Spowotify's own Kotlin on its Rhino runtime, player, lyrics data and
+Compose screens; a menu also accepts button blocks, a top-level object holding blocks is read as a section, and
+song items may name a Deezer song id, matched to the Spotify catalog by ISRC when tapped.
+Files: android/app/src/main/java/com/music/spotui/orpheon/*.kt,
+android/app/src/main/java/com/music/spotui/ui/extensions/OrpheonBlocksUi.kt, OrpheonSearchFooter.kt
+Licensed under GPL-3.0.
+
+Also adapted (same port source): the request shapes of the LyricsPlus, BetterLyrics and KuGou providers from
+shared/.../data/lyrics (LyricsPlus.kt with its list of volunteer servers, BetterLyrics.kt, KuGou.kt with its
+song, lyrics-search and download chain), joining LyricsPlus syllables into words by their own spacing, and the
+clean-up of KuGou files (credit lines at either end, the "pure music" notice). Changes: written in Java on
+org.json for the Spowotify lyrics data format; at most two LyricsPlus servers are asked, one after the other;
+every match also needs the same title, version words, artist and length; the NetEase Cloud Music source,
+including its word-timed format and translations, is new to Spowotify.
+Files: android/app/src/main/java/com/music/spotui/stream/LyricsMoreSources.java
+Licensed under GPL-3.0.
+Also adapted (same port source): SponsorBlock segment skipping for podcast episodes from
+base/app/.../podcast/SponsorSegments.kt, SponsorSkip.kt and data/preferences/SponsorBlockPref.kt (the
+hash-prefix request with service=Spotify, the skip-only answer parsing, the 3 s length tolerance, the 1 s
+minimum and merge gap, and skipping each segment once). Changes: org.json instead of kotlinx.serialization,
+answers kept on the device, audio from a show's public feed needs a known marked length, and Undo is offered
+in Spowotify's notice pill.
+Files: android/app/src/main/java/com/music/spotui/podcast/SponsorSegments.kt,
+android/app/src/main/java/com/music/spotui/podcast/SponsorSkip.kt
+Also adapted (same port source): the Web Player request rule list and its matching from
+base/api-spotify/.../bridge/AdBlock.kt and page-filter.txt (rules credited there to uBlock Origin uAssets,
+GPL-3.0, and EasyList/EasyPrivacy, GPL-3.0 or CC BY-SA 3.0), and the advertisement markers of AdSchedule.kt.
+Changes: on the hidden "Count plays" page, tracker hosts are declined at all times and advertising hosts only
+while no advertisement item is queued or playing; advertisement audio hosts are not listed; an advertisement
+item that is scheduled anyway plays muted at a high playback rate.
+Files: android/app/src/main/java/com/music/spotui/playcount/PageAdFilter.kt,
+android/app/src/main/assets/playcount/page-filter.txt, android/app/src/main/assets/playcount/page.js
+Licensed under GPL-3.0.

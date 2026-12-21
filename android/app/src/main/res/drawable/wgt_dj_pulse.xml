@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Rings that spread out from the AI DJ while it talks. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="100dp"
+            android:height="100dp"
+            android:viewportWidth="100"
+            android:viewportHeight="100">
+            <group android:name="r0" android:pivotX="50" android:pivotY="50">
+                <path
+                    android:name="r0_p"
+                    android:pathData="M8,50 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0"
+                    android:strokeAlpha="0"
+                    android:strokeColor="#FFFF4A5A"
+                    android:strokeWidth="2.2" />
+            </group>
+            <group android:name="r1" android:pivotX="50" android:pivotY="50">
+                <path
+                    android:name="r1_p"
+                    android:pathData="M8,50 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0"
+                    android:strokeAlpha="0"
+                    android:strokeColor="#FFFF4A5A"
+                    android:strokeWidth="2.2" />
+            </group>
+            <group android:name="r2" android:pivotX="50" android:pivotY="50">
+                <path
+                    android:name="r2_p"
+                    android:pathData="M8,50 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0"
+                    android:strokeAlpha="0"
+                    android:strokeColor="#FFFF4A5A"
+                    android:strokeWidth="2.2" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="r0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleX" android:repeatCount="infinite" android:startOffset="0" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleY" android:repeatCount="infinite" android:startOffset="0" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="r0_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1800" android:propertyName="strokeAlpha" android:repeatCount="infinite" android:startOffset="0" android:valueFrom="0.85" android:valueTo="0" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="r1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleX" android:repeatCount="infinite" android:startOffset="600" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleY" android:repeatCount="infinite" android:startOffset="600" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="r1_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1800" android:propertyName="strokeAlpha" android:repeatCount="infinite" android:startOffset="600" android:valueFrom="0.85" android:valueTo="0" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="r2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleX" android:repeatCount="infinite" android:startOffset="1200" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+                <objectAnimator android:duration="1800" android:interpolator="@android:interpolator/decelerate_quad" android:propertyName="scaleY" android:repeatCount="infinite" android:startOffset="1200" android:valueFrom="0.62" android:valueTo="1" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="r2_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="1800" android:propertyName="strokeAlpha" android:repeatCount="infinite" android:startOffset="1200" android:valueFrom="0.85" android:valueTo="0" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

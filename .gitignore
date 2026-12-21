@@ -1,0 +1,63 @@
+# Build outputs and caches
+/out/
+/out-share/
+/releases/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+**/bin/
+*.apk
+*.aab
+*.dm
+*.sxt
+*.idsig
+
+# Local-only workspace directories (never publish)
+/tools/
+/reference/
+/history/
+/docs/migration/
+/plugins/
+
+# Private working notes, local device and packaging helpers, and the optional DJ voice model files.
+/AGENTS.md
+/CLAUDE.md
+/scripts/*
+!/scripts/dex_metadata.py
+/android/app/dj-voice/
+
+# Local environment, secrets, and signing keys
+local.properties
+**/local.properties
+keystore.properties
+**/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# IDE, OS, Python, and assistant artifacts
+.idea/
+*.iml
+__pycache__/
+**/__pycache__/
+*.pyc
+.claude/
+.cloud-attachments/
+.codex-remote-attachments/
+.freebuff/
+log.txt
+*.log
+window.xml
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local editor and agent tool state
+/.serena/

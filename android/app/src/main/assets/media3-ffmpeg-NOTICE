@@ -1,0 +1,7 @@
+Media3 FFmpeg audio extension 1.10.1
+Copyright (C) 2016 The Android Open Source Project
+Unmodified Java audio renderer and JNI sources; Apache License 2.0.
+Source URLs and SHA-256 digests: media3-ffmpeg-sources.json
+The decoder links against the app's audio-only FFmpeg 6.0 libraries (LGPL-2.1 or later);
+their licences and sources are listed in licenses/ffmpeg/README.txt of the Spowotify source
+repository, which the app also carries as the raw resource "source".

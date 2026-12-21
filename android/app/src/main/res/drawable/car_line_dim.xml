@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Marks a lyric line that is not being sung in the car lyrics screen: a small dot. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#66FFFFFF" android:pathData="M12,10a2,2 0,1 1,0,4a2,2 0,1 1,0,-4z"/>
+</vector>

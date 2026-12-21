@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- The lyric line that is leaving: it fades at once and drifts up, while the new line is already in
+     place below it. Both start fast (decelerating curves), so the two lines are seen together only
+     for a few frames. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shareInterpolator="false">
+    <alpha
+        android:duration="130"
+        android:fromAlpha="1.0"
+        android:interpolator="@android:interpolator/decelerate_cubic"
+        android:toAlpha="0.0" />
+    <translate
+        android:duration="240"
+        android:fromYDelta="0%"
+        android:interpolator="@android:interpolator/decelerate_quint"
+        android:toYDelta="-30%" />
+</set>

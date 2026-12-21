@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- The turning light around the AI DJ ring while the DJ plays. -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="0"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:toDegrees="360">
+    <shape
+        android:innerRadiusRatio="2.45"
+        android:shape="ring"
+        android:thicknessRatio="11"
+        android:useLevel="false">
+        <gradient
+            android:centerColor="#66FF3B4A"
+            android:endColor="#FFFF7A85"
+            android:startColor="#00FF3B4A"
+            android:type="sweep"
+            android:useLevel="false" />
+    </shape>
+</rotate>

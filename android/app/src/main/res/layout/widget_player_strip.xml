@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Player widget, one row high: the cover with the AI DJ ring on its corner, the title, the lyrics or the artist, the progress and the playback buttons. SpowotifyWidgets binds every view by id. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wgt_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToOutline="true"
+    android:theme="@android:style/Theme.DeviceDefault">
+
+    <ImageView
+        android:id="@+id/wgt_bg_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/wgt_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/wgt_bg_r3"
+        android:tint="#FF202024" />
+
+    <ImageView
+        android:id="@+id/wgt_bg_grad"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/wgt_grad_r3"
+        android:tint="#FF121214" />
+
+    <LinearLayout
+        android:id="@+id/wgt_body"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="7dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="6dp">
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+            <ImageView
+                android:id="@+id/wgt_art"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/widget_art"
+                android:maxHeight="80dp"
+                android:minWidth="36dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/wgt_ic_note" />
+            <ProgressBar
+                android:id="@+id/wgt_art_halo"
+                style="@android:style/Widget.ProgressBar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateBehavior="repeat"
+                android:indeterminateDrawable="@drawable/wgt_dj_halo"
+                android:indeterminateDuration="2600"
+                android:indeterminateOnly="true"
+                android:interpolator="@android:anim/linear_interpolator"
+                android:maxWidth="2000dp"
+                android:maxHeight="2000dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:visibility="gone" />
+            <include
+                layout="@layout/widget_dj_ring"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="-3dp"
+                android:layout_marginBottom="-3dp" />
+        </FrameLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                    android:id="@+id/wgt_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            <FrameLayout
+                android:id="@+id/wgt_line"
+                android:layout_width="match_parent"
+                android:layout_height="17dp"
+                android:layout_marginTop="2dp">
+                <TextView
+                    android:id="@+id/wgt_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="marquee"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:layout_gravity="center_vertical">
+                    <requestFocus />
+                </TextView>
+                <include
+                    layout="@layout/widget_lyrics_line"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/wgt_progress_row"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_marginTop="7dp"
+                android:layout_marginEnd="4dp">
+                <ProgressBar
+                    android:id="@+id/wgt_progress_l"
+                    style="@android:style/Widget.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_gravity="center_vertical"
+                    android:max="1000"
+                    android:maxHeight="2dp"
+                    android:minHeight="2dp"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/wgt_progress_light" />
+
+                <ProgressBar
+                    android:id="@+id/wgt_progress_d"
+                    style="@android:style/Widget.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_gravity="center_vertical"
+                    android:max="1000"
+                    android:maxHeight="2dp"
+                    android:minHeight="2dp"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/wgt_progress_dark" />
+            </FrameLayout>
+        </LinearLayout>
+        <ImageView
+                    android:id="@+id/wgt_like"
+                    android:layout_width="36dp"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/widget_like"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/wgt_ic_heart" />
+        <ImageView
+                    android:id="@+id/wgt_prev"
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/widget_previous"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/wgt_ic_prev" />
+        <FrameLayout
+                    android:id="@+id/wgt_play"
+                    android:layout_width="44dp"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/widget_play">
+
+                    <ImageView
+                        android:id="@+id/wgt_play_bg"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/wgt_circle" />
+
+                    <ImageView
+                        android:id="@+id/wgt_play_icon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/wgt_ic_play"
+                        android:tint="#FF000000" />
+
+                    <ProgressBar
+                        android:id="@+id/wgt_play_spin"
+                        style="@android:style/Widget.DeviceDefault.ProgressBar.Small"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:indeterminate="true"
+                        android:visibility="gone" />
+                </FrameLayout>
+        <ImageView
+                    android:id="@+id/wgt_next"
+                    android:layout_width="38dp"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/widget_next"
+                    android:padding="8dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/wgt_ic_next" />
+        <ImageView
+                    android:id="@+id/wgt_app"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="@string/widget_open_app"
+                    android:padding="4dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/wgt_ic_note"
+                    android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Spowotify - an open music player framework.
+    Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+    upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+    This file is part of Spowotify and is distributed under the terms of the
+    GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+    the project root. Spowotify is not affiliated with, endorsed by, or
+    sponsored by any music streaming service.
+-->
+<!-- Text for Replay, adapted from BitChord (GPL-3.0; see NOTICE.md). Shown through Lang.t, so
+     the app language tables can translate it. -->
+<resources>
+    <plurals name="rp_replay_artist_count">
+        <item quantity="one">%1$s artist</item>
+        <item quantity="other">%1$s artists</item>
+    </plurals>
+    <plurals name="rp_replay_minutes_unit">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <plurals name="rp_replay_play_count">
+        <item quantity="one">%1$s play</item>
+        <item quantity="other">%1$s plays</item>
+    </plurals>
+    <plurals name="rp_replay_song_count">
+        <item quantity="one">%1$s song</item>
+        <item quantity="other">%1$s songs</item>
+    </plurals>
+    <plurals name="rp_replay_year_albums_word">
+        <item quantity="one">album</item>
+        <item quantity="other">albums</item>
+    </plurals>
+    <plurals name="rp_replay_year_artists_word">
+        <item quantity="one">artist</item>
+        <item quantity="other">artists</item>
+    </plurals>
+    <plurals name="rp_replay_year_minutes_word">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <plurals name="rp_replay_year_played_times">
+        <item quantity="one">Played %1$s time</item>
+        <item quantity="other">Played %1$s times</item>
+    </plurals>
+    <plurals name="rp_replay_year_songs_word">
+        <item quantity="one">song</item>
+        <item quantity="other">songs</item>
+    </plurals>
+    <string name="rp_albums">Albums</string>
+    <string name="rp_all_time">All time</string>
+    <string name="rp_artists">Artists</string>
+    <string name="rp_biggest_day_note">Your biggest day was %1$s with %2$s of listening.</string>
+    <string name="rp_close_replay">Close Replay</string>
+    <string name="rp_couldnt_draw_picture">Could not create the picture</string>
+    <string name="rp_counted_on_device_with_bitchord">Counted on this device with Spowotify</string>
+    <string name="rp_your_listening_experience">Your listening experience</string>
+    <string name="rp_member_since">Member since</string>
+    <string name="rp_default_replay_holder">Spowotify listener</string>
+    <string name="rp_different_albums">Different albums</string>
+    <string name="rp_genres_pending">Genres will appear as your listening history grows</string>
+    <string name="rp_hour_am">%1$d AM</string>
+    <string name="rp_hour_pm">%1$d PM</string>
+    <string name="rp_hours_minutes_short">%1$dh %2$dm</string>
+    <string name="rp_listen_most_around">You listen most around %1$s.</string>
+    <string name="rp_listening_shape">Your listening pattern</string>
+    <string name="rp_member_since_value">Member since %1$s</string>
+    <string name="rp_midday">midday</string>
+    <string name="rp_midnight">midnight</string>
+    <string name="rp_minutes">Minutes</string>
+    <string name="rp_minutes_grouped_short">%1$s min</string>
+    <string name="rp_minutes_listened">Minutes listened</string>
+    <string name="rp_minutes_short">%1$d min</string>
+    <string name="rp_not_enough_listening">Not enough listening yet</string>
+    <string name="rp_not_enough_this_month">Play a few more songs this month to unlock your Replay.</string>
+    <string name="rp_not_enough_this_week">Play a few more songs this week to unlock your Replay.</string>
+    <string name="rp_play_your_replay">Play your Replay</string>
+    <string name="rp_replay">Replay</string>
+    <string name="rp_replay_across">Across </string>
+    <string name="rp_replay_album_end"> held your attention.</string>
+    <string name="rp_replay_album_focus">One album</string>
+    <string name="rp_replay_album_start">This time, </string>
+    <string name="rp_replay_artist_end"> kept coming back.</string>
+    <string name="rp_replay_artist_focus">One artist</string>
+    <string name="rp_replay_artist_start">All month, </string>
+    <string name="rp_replay_artist_start_week">This week, </string>
+    <string name="rp_replay_empty_description">Listen a little more and Spowotify will turn your history into a Replay.</string>
+    <string name="rp_replay_genre_end"> shaped your sound.</string>
+    <string name="rp_replay_genre_focus">Your genres</string>
+    <string name="rp_replay_genre_start">Together, </string>
+    <string name="rp_replay_habits_middle"> from </string>
+    <string name="rp_replay_habits_start">You explored </string>
+    <string name="rp_replay_hours_across">%1$s hours</string>
+    <string name="rp_replay_intro_end"> is ready.</string>
+    <string name="rp_replay_intro_start">Your </string>
+    <string name="rp_replay_minutes_end"> with music.</string>
+    <string name="rp_replay_minutes_start">You spent </string>
+    <string name="rp_replay_period_lifetime">Lifetime</string>
+    <string name="rp_replay_period_monthly">Monthly</string>
+    <string name="rp_replay_period_weekly">Weekly</string>
+    <string name="rp_replay_period_yearly">Yearly</string>
+    <string name="rp_replay_private_counting">Built privately from your listening history on this device.</string>
+    <string name="rp_replay_share_card_description">A polished card with your main listening highlights.</string>
+    <string name="rp_replay_share_summary_description">A full picture with songs, artists, albums, genres, and habits.</string>
+    <string name="rp_replay_songs_end"> filled your month.</string>
+    <string name="rp_replay_songs_end_week"> filled your week.</string>
+    <string name="rp_replay_songs_start">In total, </string>
+    <string name="rp_replay_summary_end_week">week</string>
+    <string name="rp_replay_summary_start">Your </string>
+    <string name="rp_replay_this_week">This week</string>
+    <string name="rp_replay_year_albums">Albums you lived in</string>
+    <string name="rp_replay_year_all_day">Around the Clock</string>
+    <string name="rp_replay_year_all_day_detail">Morning, noon or night, something was playing.</string>
+    <string name="rp_replay_year_artist_start">Your top artist this year was…</string>
+    <string name="rp_replay_year_building">Building your year…</string>
+    <string name="rp_replay_year_busiest_minutes">%1$s minutes of music in one day</string>
+    <string name="rp_replay_year_busiest_song">Mostly %1$s</string>
+    <string name="rp_replay_year_busiest_start">Your biggest day was</string>
+    <string name="rp_replay_year_clock_start">You came alive around</string>
+    <string name="rp_replay_year_daytime">Daytime Drifter</string>
+    <string name="rp_replay_year_daytime_detail">You kept the music going through the day.</string>
+    <string name="rp_replay_year_discovery_start">This year you explored</string>
+    <string name="rp_replay_year_early_bird">Early Riser</string>
+    <string name="rp_replay_year_early_bird_detail">Your days started with music before 10 am.</string>
+    <string name="rp_replay_year_genres_start">Your sound this year</string>
+    <string name="rp_replay_year_golden_hour">Golden Hour</string>
+    <string name="rp_replay_year_golden_hour_detail">Evenings were when the music came out.</string>
+    <string name="rp_replay_year_minutes_days_end">of music.</string>
+    <string name="rp_replay_year_minutes_days_start">That’s</string>
+    <string name="rp_replay_year_minutes_days_value">%1$s days</string>
+    <string name="rp_replay_year_minutes_hours_value">%1$s hours</string>
+    <string name="rp_replay_year_minutes_start">This year you listened for</string>
+    <string name="rp_replay_year_minutes_together">%1$s minutes together</string>
+    <string name="rp_replay_year_months">Your year, month by month</string>
+    <string name="rp_replay_year_mute">Mute the story</string>
+    <string name="rp_replay_year_night_owl">Night Owl</string>
+    <string name="rp_replay_year_night_owl_detail">So much of your listening happened after 10 pm.</string>
+    <string name="rp_replay_year_opener_detail">Let’s look back at what you played.</string>
+    <string name="rp_replay_year_opener_end">in Spowotify</string>
+    <string name="rp_replay_year_opener_start">Your</string>
+    <string name="rp_replay_year_song_start">And your song of the year…</string>
+    <string name="rp_replay_year_summary_artists">Top artists</string>
+    <string name="rp_replay_year_summary_minutes">Minutes listened</string>
+    <string name="rp_replay_year_summary_songs">Top songs</string>
+    <string name="rp_replay_year_summary_title">Your %1$s</string>
+    <string name="rp_replay_year_top_artists">Your top artists</string>
+    <string name="rp_replay_year_top_songs">The rest of your top songs</string>
+    <string name="rp_replay_year_unmute">Unmute the story</string>
+    <string name="rp_save">Save</string>
+    <string name="rp_saved">Saved</string>
+    <string name="rp_share">Share</string>
+    <string name="rp_share_my_replay">Share my Replay</string>
+    <string name="rp_share_your_replay">Share your Replay</string>
+    <string name="rp_songs">Songs</string>
+    <string name="rp_tap_share_for_picture">Tap Share to create a picture.</string>
+    <string name="rp_this_month">This month</string>
+    <string name="rp_this_year">This year</string>
+    <string name="rp_top_album">Top album</string>
+    <string name="rp_top_albums">Top albums</string>
+    <string name="rp_top_artist">Top artist</string>
+    <string name="rp_top_artists">Top artists</string>
+    <string name="rp_top_genre">Top genre</string>
+    <string name="rp_top_genres">Top genres</string>
+    <string name="rp_top_song">Top song</string>
+    <string name="rp_top_songs">Top songs</string>
+    <string name="rp_when_you_listen_the_most">When you listen the most</string>
+    <string name="rp_your_biggest_day">Your biggest day: %1$s</string>
+    <string name="rp_your_replay">Your Replay</string>
+    <string name="rp_replay_songs_end_year"> filled your year.</string>
+    <string name="rp_replay_songs_end_all"> filled your Replay.</string>
+    <string name="rp_replay_artist_start_year">All year, </string>
+    <string name="rp_replay_artist_start_all">Time and again, </string>
+    <string name="rp_replay_summary_lifetime">lifetime</string>
+    <string name="rp_replay_summary_end">in music.</string>
+    <!-- Notes about where the numbers come from. -->
+    <string name="rp_replay_from_history">Includes listening from Spowotify\'s play history before Replay started counting.</string>
+    <string name="rp_replay_importing">Adding your earlier listening from Spowotify\'s play history…</string>
+    <!-- The "On Spotify" section: Spotify's own ranking, shown apart from Spowotify's counts. -->
+    <string name="rp_spotify_top_title">On Spotify</string>
+    <string name="rp_spotify_top_short">Spotify\'s ranking of your top artists and songs over about the last 4 weeks. These are Spotify\'s figures, not minutes or plays counted by Spowotify.</string>
+    <string name="rp_spotify_top_medium">Spotify\'s ranking of your top artists and songs over about the last 6 months. These are Spotify\'s figures, not minutes or plays counted by Spowotify.</string>
+    <string name="rp_spotify_top_long">Spotify\'s ranking of your top artists and songs over about the last year. These are Spotify\'s figures, not minutes or plays counted by Spowotify.</string>
+    <string name="rp_spotify_top_artists">Top artists on Spotify</string>
+    <string name="rp_spotify_top_songs">Top songs on Spotify</string>
+</resources>

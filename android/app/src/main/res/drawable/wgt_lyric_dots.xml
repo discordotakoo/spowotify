@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Three breathing dots shown in the lyrics area during an intro or a pause between lines. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="48dp"
+            android:height="16dp"
+            android:viewportWidth="48"
+            android:viewportHeight="16">
+            <group android:name="d0" android:pivotX="8" android:pivotY="8">
+                <path
+                    android:name="d0_p"
+                    android:fillAlpha="0.35"
+                    android:fillColor="#FFFFFFFF"
+                    android:pathData="M3,8 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+            </group>
+            <group android:name="d1" android:pivotX="24" android:pivotY="8">
+                <path
+                    android:name="d1_p"
+                    android:fillAlpha="0.35"
+                    android:fillColor="#FFFFFFFF"
+                    android:pathData="M19,8 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+            </group>
+            <group android:name="d2" android:pivotX="40" android:pivotY="8">
+                <path
+                    android:name="d2_p"
+                    android:fillAlpha="0.35"
+                    android:fillColor="#FFFFFFFF"
+                    android:pathData="M35,8 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="d0">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleX" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="0" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleY" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="0" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="d0_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="700" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="0" android:valueFrom="0.3" android:valueTo="1" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="d1">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleX" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="230" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleY" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="230" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="d1_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="700" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="230" android:valueFrom="0.3" android:valueTo="1" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+    <target android:name="d2">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleX" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="460" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+                <objectAnimator android:duration="700" android:interpolator="@android:interpolator/fast_out_slow_in" android:propertyName="scaleY" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="460" android:valueFrom="0.7" android:valueTo="1.15" android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="d2_p">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="700" android:propertyName="fillAlpha" android:repeatCount="infinite" android:repeatMode="reverse" android:startOffset="460" android:valueFrom="0.3" android:valueTo="1" android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

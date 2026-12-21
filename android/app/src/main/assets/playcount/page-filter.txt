@@ -1,0 +1,48 @@
+# Spowotify - an open music player framework.
+# Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+# upstream projects listed in NOTICE.md, whose authors retain their copyright.
+#
+# This file is part of Spowotify and is distributed under the terms of the
+# GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+# the project root. Spowotify is not affiliated with, endorsed by, or
+# sponsored by any music streaming service.
+#
+# Requests that the hidden "Count plays" Web Player page declines while
+# "Leave out advertisements" is on (com.music.spotui.playcount.PageAdFilter).
+#
+# One rule a line: a host (its subdomains included), or a host followed by a
+# path prefix. "#" starts a comment.
+#
+# [trackers]    analytics and retargeting scripts of the page itself. They take
+#               no part in playback and are declined at all times.
+# [ad-servers]  third-party advertising and ad-measurement hosts. They are
+#               declined only while no advertisement item is queued or playing
+#               on the page: refusing the requests of an advertisement that is
+#               already scheduled can leave the page waiting on it, which would
+#               keep the real track from starting (seen by Revera, see below).
+#
+# Not listed on purpose: the hosts that serve advertisement audio
+# (adstudio-assets.scdn.co, scdn.co/mp3-ad/) and spotify.com/ad-logic/. They
+# are part of the player's own queue; an advertisement item that is scheduled
+# anyway is played muted and ended quickly by the page script instead.
+#
+# Adapted from Revera's bridge/page-filter.txt (caruno-git/Revera, GPL-3.0),
+# which credits uBlock Origin uAssets (GPL-3.0) and EasyList/EasyPrivacy
+# (GPL-3.0 or CC BY-SA 3.0) for the individual rules.
+
+[trackers]
+googletagmanager.com
+google-analytics.com
+fastly-insights.com
+spotifycdn.com/cdn/js/retargeting-pixels.
+
+[ad-servers]
+pubads.g.doubleclick.net
+securepubads.g.doubleclick.net
+googleads.g.doubleclick.net
+pagead2.googlesyndication.com
+imasdk.googleapis.com
+2mdn.net
+adxcel.com
+amillionads.com
+scorecardresearch.com

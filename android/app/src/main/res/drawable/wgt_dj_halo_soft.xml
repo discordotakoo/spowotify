@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- A wider, softer light that turns the other way, used around the large DJ ring while it talks. -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromDegrees="360"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    android:toDegrees="0">
+    <shape
+        android:innerRadiusRatio="2.25"
+        android:shape="ring"
+        android:thicknessRatio="7"
+        android:useLevel="false">
+        <gradient
+            android:centerColor="#22FF5A6A"
+            android:endColor="#00FF3B4A"
+            android:startColor="#77FFB0B8"
+            android:type="sweep"
+            android:useLevel="false" />
+    </shape>
+</rotate>

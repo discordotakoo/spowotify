@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Widget picker preview of the For you widget: greeting, DJ, current track and suggestions. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="280dp"
+    android:height="240dp"
+    android:viewportWidth="280"
+    android:viewportHeight="240">
+    <path
+        android:fillColor="#FF2A1F36"
+        android:pathData="M24,0H256A24,24 0 0 1 280,24V216A24,24 0 0 1 256,240H24A24,24 0 0 1 0,216V24A24,24 0 0 1 24,0Z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M16,16H120A4,4 0 0 1 120,24H16A4,4 0 0 1 16,16Z" />
+    <path
+        android:fillColor="#88F3EEF8"
+        android:pathData="M16,31H96A2.5,2.5 0 0 1 96,36H16A2.5,2.5 0 0 1 16,31Z" />
+    <path
+        android:fillColor="#FFE5484D"
+        android:pathData="M210,12H252A12,12 0 0 1 252,36H210A12,12 0 0 1 210,12Z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M218,20H244A4,4 0 0 1 244,28H218A4,4 0 0 1 218,20Z" />
+    <path
+        android:fillColor="#33FFFFFF"
+        android:pathData="M28,48H252A12,12 0 0 1 264,60V88A12,12 0 0 1 252,100H28A12,12 0 0 1 16,88V60A12,12 0 0 1 28,48Z" />
+    <path
+        android:fillColor="#FF7C5CFF"
+        android:pathData="M30,54H58A6,6 0 0 1 64,60V88A6,6 0 0 1 58,94H30A6,6 0 0 1 24,88V60A6,6 0 0 1 30,54Z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M74,64H150A3,3 0 0 1 150,70H74A3,3 0 0 1 74,64ZM74,78H124A2.5,2.5 0 0 1 124,83H74A2.5,2.5 0 0 1 74,78Z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M236,60a14,14 0 1 0 0.01,0Z" />
+    <path
+        android:fillColor="#FF2A1F36"
+        android:pathData="M232,67V81L243,74Z" />
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M22,110H132A6,6 0 0 1 138,116V138A6,6 0 0 1 132,144H22A6,6 0 0 1 16,138V116A6,6 0 0 1 22,110ZM148,110H258A6,6 0 0 1 264,116V138A6,6 0 0 1 258,144H148A6,6 0 0 1 142,138V116A6,6 0 0 1 148,110Z" />
+    <path
+        android:fillColor="#FFFF8A3D"
+        android:pathData="M16,116A6,6 0 0 1 22,110H50V144H22A6,6 0 0 1 16,138Z" />
+    <path
+        android:fillColor="#FF22A861"
+        android:pathData="M142,116A6,6 0 0 1 148,110H176V144H148A6,6 0 0 1 142,138Z" />
+    <path
+        android:fillColor="#FFF3EEF8"
+        android:pathData="M58,124H118A2.5,2.5 0 0 1 118,129H58A2.5,2.5 0 0 1 58,124ZM184,124H244A2.5,2.5 0 0 1 244,129H184A2.5,2.5 0 0 1 184,124Z" />
+    <path
+        android:fillColor="#AAF3EEF8"
+        android:pathData="M16,156H90A2.5,2.5 0 0 1 90,161H16A2.5,2.5 0 0 1 16,156Z" />
+    <path
+        android:fillColor="#FF3D8BFF"
+        android:pathData="M24,168H72A8,8 0 0 1 80,176V216A8,8 0 0 1 72,224H24A8,8 0 0 1 16,216V176A8,8 0 0 1 24,168Z" />
+    <path
+        android:fillColor="#FFE2457A"
+        android:pathData="M100,168H148A8,8 0 0 1 156,176V216A8,8 0 0 1 148,224H100A8,8 0 0 1 92,216V176A8,8 0 0 1 100,168Z" />
+    <path
+        android:fillColor="#FF139E8F"
+        android:pathData="M176,168H224A8,8 0 0 1 232,176V216A8,8 0 0 1 224,224H176A8,8 0 0 1 168,216V176A8,8 0 0 1 176,168Z" />
+    <path
+        android:fillColor="#FFE0A100"
+        android:pathData="M244,176A8,8 0 0 1 252,168H264V224H252A8,8 0 0 1 244,216Z" />
+</vector>

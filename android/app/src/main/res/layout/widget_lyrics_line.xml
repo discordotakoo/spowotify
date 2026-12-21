@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- Synced lyrics in one line for the one-row player; long lines are split into parts that fit. Pages A and B take turns: a new line is written to the hidden page, which the flipper
+     then shows at once while the old page drifts up and fades out. The third page holds the pause
+     dots. The flipper has an out animation only. The home screen applies every earlier action again
+     with each update, so showing the page that is already shown must not animate: without an in
+     animation it does not, and the other pages are already hidden, so no out animation runs either.
+     The container has no layout transition, so no parent view moves when a page changes. -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/wgt_lyric_flip"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateFirstView="false"
+    android:measureAllChildren="true"
+    android:outAnimation="@anim/wgt_lyric_out"
+    android:visibility="gone">
+
+    <FrameLayout
+        android:id="@+id/wgt_lyric_pa"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible">
+        <TextView
+            android:id="@+id/wgt_lyric_a"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="start|center_vertical"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="13sp" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/wgt_lyric_pb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        <TextView
+            android:id="@+id/wgt_lyric_b"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="start|center_vertical"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textSize="13sp" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/wgt_lyric_pd"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        <ProgressBar
+            android:id="@+id/wgt_lyric_dots"
+            style="@android:style/Widget.ProgressBar"
+            android:layout_width="33dp"
+            android:layout_height="11dp"
+            android:layout_gravity="start|center_vertical"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/wgt_lyric_dots"
+            android:indeterminateOnly="true"
+            android:maxWidth="200dp"
+            android:maxHeight="200dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp" />
+    </FrameLayout>
+</ViewFlipper>

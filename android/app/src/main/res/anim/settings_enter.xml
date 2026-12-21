@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Spowotify - an open music player framework.
+  Copyright (C) 2026 Spowotify contributors. Portions are derived from the
+  upstream projects listed in NOTICE.md, whose authors retain their copyright.
+
+  This file is part of Spowotify and is distributed under the terms of the
+  GNU Affero General Public License version 3. See LICENSE and NOTICE.md in
+  the project root. Spowotify is not affiliated with, endorsed by, or
+  sponsored by any music streaming service.
+-->
+<!-- A Settings page, studio or Settings itself coming in: a short slide from the right with a fade.
+     SettingsKit.enter uses the same distance and timing for pages inside the Settings window: its
+     200 ms property animation runs for 100 ms under QuickMotion, and this window animation, which the
+     system draws at its own speed, is written at that length. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quad"
+    android:shareInterpolator="true">
+    <translate android:fromXDelta="8%" android:toXDelta="0" android:duration="100" />
+    <alpha android:fromAlpha="0" android:toAlpha="1" android:duration="100" />
+</set>

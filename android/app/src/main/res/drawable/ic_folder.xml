@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spowotify - an open music player framework. Copyright (C) 2026 Spowotify contributors.
+     Distributed under the GNU Affero General Public License version 3; see LICENSE and NOTICE.md.
+     Folder icon for folders on the listener's own music servers. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M3,6.5a2,2 0,0 1,2 -2h4.2a1.5,1.5 0,0 1,1.06 0.44l1.56,1.56h7.18a2,2 0,0 1,2 2v9.5a2,2 0,0 1,-2 2h-14a2,2 0,0 1,-2 -2z" />
+</vector>
