@@ -261,5 +261,5 @@ terms of the services they connect. See [NOTICE.md](NOTICE.md) for the full noti
 attributions, and [`licenses/`](licenses) for third-party licence texts.
 
 <div align="center">
-<sub>Made by Otakoo and the Spowotify contributors.</sub>
+<sub>Made by Otakoo.</sub>
 </div>
