@@ -1689,7 +1689,12 @@ class BundleExtensionStore(
             id = entry.id,
             name = entry.name,
             tagline = bundled?.tagline ?: entry.tagline.ifBlank { preview?.tagline.orEmpty() },
-            description = bundled?.description ?: entry.description.ifBlank { entry.tagline },
+            description = (bundled?.description ?: entry.description.ifBlank { entry.tagline }) +
+                "\n\n[debug] bundleUrl=" + (if (entry.bundleUrl.isBlank()) "MISSING" else "ok") +
+                ", minHostApi=" + entry.minHostApi + ", hostGate=" + checker.hostApiVersion +
+                ", hostSupportsApi=" + hostSupportsApi + ", bundled=" + (bundled != null) +
+                ", sha=" + (if (entry.sha256.isBlank()) "none" else "ok") +
+                ", signer=" + (if (entry.signerKey.isBlank()) "none" else "ok"),
             author = publisherName,
             iconUrl = entry.iconUrl,
             brandColor = entry.brandColor ?: preview?.brandColor ?: bundled?.brandColor,
