@@ -188,7 +188,7 @@ flowchart LR
 **Build**
 
 ```bash
-git clone https://github.com/obeliskbots/spowotify.git
+git clone https://github.com/discordotakoo/spowotify.git
 cd spowotify/android
 
 # Phone APKs (arm64-v8a and armeabi-v7a), minified, signed with your debug key
