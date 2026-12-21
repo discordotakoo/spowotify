@@ -27,9 +27,16 @@ jobs:
 
       - name: Build mobile APKs
         working-directory: android
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleMobileRelease --stacktrace
+          ./gradlew :app:assembleMobileRelease --stacktrace --console=plain 2>&1 | tee ../build.log
+
+      - name: Show errors
+        if: failure()
+        run: |
+          grep -E '^e: |error:|What went wrong|Could not|not found|Unresolved' build.log | head -25 | while IFS= read -r l; do echo "::error::${l:0:400}"; done
+          { echo '### Build errors'; echo '```'; grep -E '^e: |What went wrong|Could not|Unresolved' build.log | head -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
