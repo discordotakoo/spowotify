@@ -63,9 +63,9 @@ Uninstall one before installing the other.
 
 ## Plugin API
 
-`modules/plugin-host` and the app depend on `com.music.spotui:spotishit-plugin-api`. A copy of the
+`modules/plugin-host` and the app depend on `com.music.spotui:spowotify-plugin-api`. A copy of the
 published artifact is kept in `libs/maven`, so the project builds from a fresh clone. When a
-checkout of the plugin API sits next to this repository (`../plugins/spotishit-plugin-api`), its
+checkout of the plugin API sits next to this repository (`../plugins/spowotify-plugin-api`), its
 local Maven repository is used first.
 
 ## DJ Voice Files
