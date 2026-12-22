@@ -47,7 +47,7 @@ import java.util.zip.ZipInputStream;
 final class DjVoicePack {
     /** Raised when the published voice archive changes; older installs are replaced. */
     static final String VERSION = "supertonic3-2";
-    private static final String BASE = "https://obeliskbots.us/spowotify/dj-voice/";
+    private static final String BASE = "https://obeliskbots.us/spotishit/dj-voice/";
     private static final String ARM64 = "arm64-v8a";
     private static final String ARMV7 = "armeabi-v7a";
     private static final String VOICE_ARCHIVE = "dj-voice-supertonic3-2.zip";
